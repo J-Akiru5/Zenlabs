@@ -1,0 +1,57 @@
+# Local development database stack for Zenlabs.
+#
+#   docker compose up -d       start Postgres + pgAdmin
+#   docker compose down        stop (data survives in the named volume)
+#   docker compose down -v     stop and wipe all local data
+#
+# Port 54322 is used for Postgres to match the Supabase CLI convention, so a
+# future `supabase start` or hosted Supabase project keeps the same URL shape.
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: zenlabs-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-zenlabs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zenlabs_dev_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-zenlabs}
+      # Deterministic collation keeps local dumps portable to Supabase.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+      TZ: ${TZ:-Asia/Manila}
+    ports:
+      - "${POSTGRES_PORT:-54322}:5432"
+    volumes:
+      - zenlabs_pgdata:/var/lib/postgresql/data
+      # Runs once, only when the data volume is empty.
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-zenlabs} -d ${POSTGRES_DB:-zenlabs}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: zenlabs-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@zenlabs.me}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-password123}
+      PGADMIN_CONFIG_SERVER_MODE: "True"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+      PGADMIN_SERVER_JSON_FILE: /pgadmin4/servers.json
+      TZ: ${TZ:-Asia/Manila}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - zenlabs_pgadmin:/var/lib/pgadmin
+      - ./db/pgadmin/servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  zenlabs_pgdata:
+  zenlabs_pgadmin:
