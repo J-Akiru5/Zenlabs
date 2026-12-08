@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { FlagshipPlatformSections } from '@/components/FlagshipPlatformSections';
@@ -9,6 +9,7 @@ import {
   getPartners,
   getVentures,
 } from '@/lib/content-query';
+import { getContactSettings } from '@/lib/settings-store';
 
 // Marketing content is edited in Postgres; refresh the rendered page every five
 // minutes and on demand through the content API's revalidation calls.
@@ -21,13 +22,15 @@ export const metadata: Metadata = {
 };
 
 export default async function PlatformPage() {
-  const [ventures, caseStudies, academyTracks, partners, impactMetrics] = await Promise.all([
-    getVentures(),
-    getCaseStudies(),
-    getAcademyTracks(),
-    getPartners(),
-    getImpactMetrics(),
-  ]);
+  const [ventures, caseStudies, academyTracks, partners, impactMetrics, contact] =
+    await Promise.all([
+      getVentures(),
+      getCaseStudies(),
+      getAcademyTracks(),
+      getPartners(),
+      getImpactMetrics(),
+      getContactSettings(),
+    ]);
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface">
@@ -39,9 +42,11 @@ export default async function PlatformPage() {
           academyTracks={academyTracks}
           partners={partners}
           impactMetrics={impactMetrics}
+          contact={contact}
         />
       </main>
       <SiteFooter />
     </div>
   );
 }
+

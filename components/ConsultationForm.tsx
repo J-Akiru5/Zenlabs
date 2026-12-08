@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { ArrowRight, CheckCircle2, Calendar } from 'lucide-react';
@@ -7,6 +7,9 @@ interface ConsultationFormProps {
   topic?: string;
   onTopicChange?: (topic: string) => void;
   variant?: 'corporate' | 'platform';
+  contactEmail?: string;
+  contactCity?: string;
+  responseHours?: number;
 }
 
 const FOCUS_TRACKS = [
@@ -20,7 +23,14 @@ export function ConsultationForm({
   topic: controlledTopic,
   onTopicChange,
   variant = 'corporate',
+  contactEmail = 'zeno@zenlabs.me',
+  contactCity = 'Iloilo City',
+  responseHours = 24,
 }: ConsultationFormProps) {
+  const responseLabel =
+    responseHours === 24
+      ? 'one business day'
+      : `${responseHours} hour${responseHours === 1 ? '' : 's'}`;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [organization, setOrganization] = useState('');
@@ -80,7 +90,7 @@ export function ConsultationForm({
         const details = payload?.details as Record<string, string> | undefined;
         const firstDetail = details ? Object.values(details)[0] : undefined;
         setError(
-          firstDetail ?? payload?.error ?? 'Something went wrong. Please email zeno@zenlabs.me.'
+          firstDetail ?? payload?.error ?? `Something went wrong. Please email ${contactEmail}.`
         );
         return;
       }
@@ -113,8 +123,8 @@ export function ConsultationForm({
         </h3>
         <p className="font-body text-base text-on-surface-variant leading-relaxed">
           Thank you, <span className="font-semibold text-primary">{name}</span>. Our venture studio
-          team in Iloilo City will review your inquiry and reply to{' '}
-          <span className="font-semibold text-primary">{email}</span> within one business day.
+          team in {contactCity} will review your inquiry and reply to{' '}
+          <span className="font-semibold text-primary">{email}</span> within {responseLabel}.
         </p>
         <button
           type="button"
@@ -202,7 +212,7 @@ export function ConsultationForm({
             onChange={(e) => setOrganization(e.target.value)}
             placeholder={
               variant === 'platform'
-                ? 'Company Name, Iloilo City / Manila'
+                ? `Company Name, ${contactCity}`
                 : 'Company, LGU, or Institution'
             }
             className="w-full bg-surface border border-border focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 rounded px-3.5 py-2.5 font-body text-sm text-on-surface placeholder:text-text-muted"
@@ -269,13 +279,13 @@ export function ConsultationForm({
               variant === 'platform' ? 'flex-1 justify-center' : ''
             } inline-flex items-center gap-2 bg-primary hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed text-on-primary px-6 py-3 rounded font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap`}
           >
-            <span>{submitting ? 'Sending…' : 'Start a Conversation'}</span>
+            <span>{submitting ? 'Sendingâ€¦' : 'Start a Conversation'}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
 
           {variant === 'platform' && (
             <a
-              href="mailto:zeno@zenlabs.me?subject=Strategic%20Briefing%20Request"
+              href={`mailto:${contactEmail}?subject=Strategic%20Briefing%20Request`}
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface-container hover:bg-surface-container-high text-primary font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap"
             >
               <span>Schedule 30-Min Call</span>
@@ -287,3 +297,4 @@ export function ConsultationForm({
     </form>
   );
 }
+

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
@@ -59,6 +59,7 @@ import {
   PLATFORM_VENTURES,
   type VentureCardItem,
 } from '@/lib/zenlabs-data';
+import { DEFAULT_CONTACT, type ContactSettings } from '@/lib/settings-schema';
 
 type VentureFilter = 'all' | 'live' | 'incubation';
 
@@ -73,6 +74,7 @@ interface FlagshipPlatformSectionsProps {
   academyTracks?: AcademyTrackItem[];
   partners?: PartnerItem[];
   impactMetrics?: ImpactMetricItem[];
+  contact?: ContactSettings;
 }
 
 function getCapabilityIcon(index: number) {
@@ -108,6 +110,7 @@ export function FlagshipPlatformSections({
   academyTracks = ACADEMY_TRACKS,
   partners = ECOSYSTEM_PARTNERS,
   impactMetrics = IMPACT_METRICS,
+  contact = DEFAULT_CONTACT,
 }: FlagshipPlatformSectionsProps) {
   const [ventureFilter, setVentureFilter] = useState<VentureFilter>('all');
   const [cohortReserved, setCohortReserved] = useState(false);
@@ -212,7 +215,7 @@ export function FlagshipPlatformSections({
                 data-hero-item
                 className="font-body text-xs sm:text-sm font-semibold text-secondary"
               >
-                Iloilo-based · Philippine-built · Built for real-world business
+                Iloilo-based Â· Philippine-built Â· Built for real-world business
               </span>
 
               <h1
@@ -492,7 +495,7 @@ export function FlagshipPlatformSections({
         </div>
       </section>
 
-      {/* 3. FLAGSHIP SOLUTION — BULIG.AI */}
+      {/* 3. FLAGSHIP SOLUTION â€” BULIG.AI */}
       <section id="bulig-flagship" className="w-full bg-surface border-b border-border py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 flex flex-col gap-14">
           <div
@@ -819,7 +822,7 @@ export function FlagshipPlatformSections({
             {[
               {
                 title: 'Business-First',
-                desc: 'Technology starts with unit economics, real workflow friction, and actual people—not speculative hype. We build tools that pay for themselves.',
+                desc: 'Technology starts with unit economics, real workflow friction, and actual peopleâ€”not speculative hype. We build tools that pay for themselves.',
                 icon: Briefcase,
               },
               {
@@ -1069,7 +1072,7 @@ export function FlagshipPlatformSections({
               <div className="p-4 rounded bg-surface-dim border border-border flex flex-wrap items-center justify-between gap-3 text-sm">
                 <span className="flex items-center gap-2 text-primary font-medium">
                   <ShieldCheck className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
-                  <span>CPD Accredited Track · Cohort 04</span>
+                  <span>CPD Accredited Track Â· Cohort 04</span>
                 </span>
                 <button
                   type="button"
@@ -1172,7 +1175,7 @@ export function FlagshipPlatformSections({
               >
                 <div className="flex items-center gap-3">
                   <MapPin className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                  <span>Iloilo City Headquarters · Western Visayas, Philippines</span>
+                  <span>Iloilo City Headquarters Â· Western Visayas, Philippines</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
@@ -1182,13 +1185,18 @@ export function FlagshipPlatformSections({
                 </div>
                 <div className="flex items-center gap-3">
                   <Clock className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                  <span>Dedicated Enterprise Advisory Team · 1-Business-Day Response</span>
+                  <span>Dedicated Enterprise Advisory Team Â· 1-Business-Day Response</span>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-6 rounded-xl bg-surface text-on-surface p-6 sm:p-8 shadow-md">
-              <ConsultationForm variant="platform" />
+              <ConsultationForm
+              variant="platform"
+              contactEmail={contact.email}
+              contactCity={contact.city}
+              responseHours={contact.responseHours}
+            />
             </div>
           </div>
         </div>
@@ -1196,3 +1204,4 @@ export function FlagshipPlatformSections({
     </div>
   );
 }
+

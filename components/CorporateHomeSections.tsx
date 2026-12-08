@@ -54,12 +54,14 @@ import {
   TRANSFORMATION_STAGES,
   type VentureCardItem,
 } from '@/lib/zenlabs-data';
+import { DEFAULT_CONTACT, type ContactSettings } from '@/lib/settings-schema';
 
 type InsightItem = (typeof CORPORATE_INSIGHTS)[number];
 
 interface CorporateHomeSectionsProps {
   ventures?: VentureCardItem[];
   insights?: InsightItem[];
+  contact?: ContactSettings;
 }
 
 function getDisciplineIcon(icon: 'strategy' | 'automation' | 'ai') {
@@ -125,6 +127,7 @@ function getStageIcon(num: string) {
 export function CorporateHomeSections({
   ventures = CORPORATE_VENTURES,
   insights = CORPORATE_INSIGHTS,
+  contact = DEFAULT_CONTACT,
 }: CorporateHomeSectionsProps) {
   const [selectedTopic, setSelectedTopic] = useState('strategy');
   const [activeStage, setActiveStage] = useState('01');
@@ -936,6 +939,9 @@ export function CorporateHomeSections({
               topic={selectedTopic}
               onTopicChange={setSelectedTopic}
               variant="corporate"
+              contactEmail={contact.email}
+              contactCity={contact.city}
+              responseHours={contact.responseHours}
             />
           </div>
         </div>

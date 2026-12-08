@@ -76,6 +76,34 @@ store a URL, and `/api/media/:id` is just that URL's origin today.
 
 Images are public assets: `GET /api/media/:id` requires no session, while uploads do.
 
+## Settings
+
+`lib/settings-schema.ts` is the registry (same pattern as content): groups of typed
+fields with defaults. Values are stored one JSON object per key in `site_setting`,
+merged over the defaults on read, so a missing key or an unreachable database falls
+back to the built-in values.
+
+| Group | Fields |
+| --- | --- |
+| `contact` | `email` (required), `city`, `responseHours`, `phone` |
+
+The public pages read the contact group and pass it to the consultation form, which
+uses it for the mailto link, the confirmation copy ("our studio in <city> … within
+<responseHours>"), and the organisation placeholder. Changing a setting calls
+`revalidatePath` for both public pages.
+
+| Method | Path | Auth | Purpose |
+| --- | --- | --- | --- |
+| GET | `/api/admin/settings/:key` | admin | Read a group, merged with defaults |
+| PUT | `/api/admin/settings/:key` | admin | Validate, upsert, audit, revalidate |
+| POST | `/api/admin/password` | admin | Change password; optionally revoke other sessions |
+
+Password changes verify the current password against the bcrypt hash, require at
+least 10 characters, reject reuse, and optionally delete every session except the
+current one. Audit actions: `settings.updated` (with a changed-field diff),
+`admin.password.changed` (with `revokedSessions`), and
+`admin.password.change_failed`.
+
 ## Content CRUD
 
 `lib/content-schema.ts` is the single registry describing every editable entity:
@@ -124,6 +152,9 @@ runtime cannot provide.
 | `content.updated` | entity key | `label`, `changed` (field → from/to) |
 | `content.deleted` | entity key | `label` |
 | `media.uploaded` | `media` | `filename`, `mime`, `size` |
+| `settings.updated` | `site_setting:<key>` | `changed` (field → from/to) |
+| `admin.password.changed` | `app_user` | `revokedSessions` |
+| `admin.password.change_failed` | `app_user` | `reason` |
 
 Design notes: the actor's email is denormalised so the trail survives account
 deletion, and `recordAudit` swallows its own errors — an unavailable audit table
