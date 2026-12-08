@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getEntity } from '@/lib/content-schema';
 import { createRow, isUniqueViolation, listRows, validateInput } from '@/lib/content-store';
 import { clientIp, currentUser, jsonError, readJson } from '@/lib/api';
@@ -54,6 +55,9 @@ export async function POST(req: NextRequest, context: RouteContext) {
       userAgent: req.headers.get('user-agent'),
       metadata: { label: row[entity.labelField] ?? null },
     });
+
+    revalidatePath('/');
+    revalidatePath('/platform');
 
     return NextResponse.json({ data: row }, { status: 201 });
   } catch (error) {

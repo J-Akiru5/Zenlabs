@@ -41,6 +41,40 @@ requires cannot be bundled.
 | GET | `/api/admin/content/:entity/:id` | admin | Read one record |
 | PATCH | `/api/admin/content/:entity/:id` | admin | Update supplied fields |
 | DELETE | `/api/admin/content/:entity/:id` | admin | Delete a record |
+| POST | `/api/admin/media` | admin | Upload an image (`multipart/form-data`, field `file`) |
+| GET | `/api/media/:id` | public | Serve an uploaded image |
+
+## Public content
+
+`app/page.tsx` and `app/platform/page.tsx` are async server components that read from
+Postgres through `lib/content-query.ts` (server-only) and pass plain props into the
+section components, which keep their static constants as defaults.
+
+Every accessor is wrapped in `withFallback`: if the database is unreachable, or a
+table is empty, the section renders the constants from `lib/zenlabs-data.ts` and
+logs one warning. A production build therefore never fails because Postgres is
+down, and an unseeded database renders the original site instead of blank sections.
+
+Pages set `revalidate = 300`, and every content mutation additionally calls
+`revalidatePath('/')` and `revalidatePath('/platform')`, so an admin edit publishes
+immediately.
+
+## Media
+
+Uploads are stored in Postgres (`media.data` as `bytea`) rather than on disk, because
+serverless hosts have a read-only filesystem and this needs no extra service. Swap
+`lib/media.ts` for object storage later without changing the content schema: fields
+store a URL, and `/api/media/:id` is just that URL's origin today.
+
+| Rule | Behaviour |
+| --- | --- |
+| Allowed types | PNG, JPEG, WebP, AVIF, GIF — confirmed by magic bytes, not the client MIME |
+| Rejected | SVG (`415`) because it can carry scripts; anything non-image (`415`); > 5 MB (`413`) |
+| Dedupe | SHA-256 checksum with a unique index returns the existing row |
+| Serving | `Cache-Control: public, max-age=31536000, immutable` + `X-Content-Type-Options: nosniff` |
+| Filenames | reduced to `[a-z0-9._-]`, capped at 120 chars |
+
+Images are public assets: `GET /api/media/:id` requires no session, while uploads do.
 
 ## Content CRUD
 
@@ -89,6 +123,7 @@ runtime cannot provide.
 | `content.created` | entity key | `label` |
 | `content.updated` | entity key | `label`, `changed` (field → from/to) |
 | `content.deleted` | entity key | `label` |
+| `media.uploaded` | `media` | `filename`, `mime`, `size` |
 
 Design notes: the actor's email is denormalised so the trail survives account
 deletion, and `recordAudit` swallows its own errors — an unavailable audit table

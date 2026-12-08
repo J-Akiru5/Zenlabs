@@ -52,7 +52,15 @@ import {
   STITCH_ASSETS,
   SUSTAINABILITY_PILLARS,
   TRANSFORMATION_STAGES,
+  type VentureCardItem,
 } from '@/lib/zenlabs-data';
+
+type InsightItem = (typeof CORPORATE_INSIGHTS)[number];
+
+interface CorporateHomeSectionsProps {
+  ventures?: VentureCardItem[];
+  insights?: InsightItem[];
+}
 
 function getDisciplineIcon(icon: 'strategy' | 'automation' | 'ai') {
   switch (icon) {
@@ -114,7 +122,10 @@ function getStageIcon(num: string) {
   }
 }
 
-export function CorporateHomeSections() {
+export function CorporateHomeSections({
+  ventures = CORPORATE_VENTURES,
+  insights = CORPORATE_INSIGHTS,
+}: CorporateHomeSectionsProps) {
   const [selectedTopic, setSelectedTopic] = useState('strategy');
   const [activeStage, setActiveStage] = useState('01');
   const rootRef = useRef<HTMLDivElement>(null);
@@ -619,49 +630,54 @@ export function CorporateHomeSections() {
             data-reveal-stagger="0.1"
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
           >
-            {CORPORATE_VENTURES.map((venture) => (
-              <article
-                key={venture.id}
-                data-reveal-item
-                className="bg-surface border border-border rounded-lg overflow-hidden flex flex-col h-full"
-              >
-                <div className="relative w-full h-48 bg-surface-container">
-                  {venture.image && (
-                    <ResilientImage
-                      src={venture.image}
-                      fallbackSrc={venture.fallbackImage}
-                      alt={`${venture.name} — ${venture.description}`}
-                      fill
-                      fallbackIcon={venture.fallbackIcon}
-                      fallbackLabel={venture.name}
-                      containerClassName="w-full h-full rounded-none border-0"
-                      className="object-cover"
-                    />
-                  )}
-                </div>
-                <div className="p-6 flex flex-col justify-between gap-4 flex-1">
-                  <div className="flex flex-col gap-2">
-                    <span className="font-body text-xs font-semibold uppercase tracking-wider text-secondary">
-                      {venture.category}
-                    </span>
-                    <h3 className="font-display text-2xl font-bold text-primary">
-                      {venture.name}
-                    </h3>
-                    <p className="font-body text-base text-on-surface-variant leading-relaxed">
-                      {venture.description}
-                    </p>
+            {ventures.map((venture) => {
+              // `image_url` may be empty while a local fallback image is set.
+              const imageSrc = venture.image ?? venture.fallbackImage;
+
+              return (
+                <article
+                  key={venture.id}
+                  data-reveal-item
+                  className="bg-surface border border-border rounded-lg overflow-hidden flex flex-col h-full"
+                >
+                  <div className="relative w-full h-48 bg-surface-container">
+                    {imageSrc && (
+                      <ResilientImage
+                        src={imageSrc}
+                        fallbackSrc={venture.fallbackImage}
+                        alt={`${venture.name} — ${venture.description}`}
+                        fill
+                        fallbackIcon={venture.fallbackIcon}
+                        fallbackLabel={venture.name}
+                        containerClassName="w-full h-full rounded-none border-0"
+                        className="object-cover"
+                      />
+                    )}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleInquiryTopic('ventures')}
-                    className="inline-flex items-center gap-1.5 font-body text-sm font-semibold text-secondary hover:text-primary transition-colors duration-150 self-start whitespace-nowrap"
-                  >
-                    <span>{venture.ctaLabel}</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-            ))}
+                  <div className="p-6 flex flex-col justify-between gap-4 flex-1">
+                    <div className="flex flex-col gap-2">
+                      <span className="font-body text-xs font-semibold uppercase tracking-wider text-secondary">
+                        {venture.category}
+                      </span>
+                      <h3 className="font-display text-2xl font-bold text-primary">
+                        {venture.name}
+                      </h3>
+                      <p className="font-body text-base text-on-surface-variant leading-relaxed">
+                        {venture.description}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleInquiryTopic('ventures')}
+                      className="inline-flex items-center gap-1.5 font-body text-sm font-semibold text-secondary hover:text-primary transition-colors duration-150 self-start whitespace-nowrap"
+                    >
+                      <span>{venture.ctaLabel}</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
           {/* Strategic Education Technology Partners */}
@@ -811,7 +827,7 @@ export function CorporateHomeSections() {
             data-reveal-stagger="0.1"
             className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch"
           >
-            {CORPORATE_INSIGHTS.map((insight) => (
+            {insights.map((insight) => (
               <article
                 key={insight.title}
                 data-reveal-item

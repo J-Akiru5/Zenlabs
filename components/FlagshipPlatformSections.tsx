@@ -57,9 +57,23 @@ import {
   IMPACT_METRICS,
   IMPLEMENTATION_STAGES,
   PLATFORM_VENTURES,
+  type VentureCardItem,
 } from '@/lib/zenlabs-data';
 
 type VentureFilter = 'all' | 'live' | 'incubation';
+
+type CaseStudyItem = (typeof FIELD_CASE_STUDIES)[number];
+type AcademyTrackItem = (typeof ACADEMY_TRACKS)[number];
+type PartnerItem = (typeof ECOSYSTEM_PARTNERS)[number];
+type ImpactMetricItem = (typeof IMPACT_METRICS)[number];
+
+interface FlagshipPlatformSectionsProps {
+  ventures?: VentureCardItem[];
+  caseStudies?: CaseStudyItem[];
+  academyTracks?: AcademyTrackItem[];
+  partners?: PartnerItem[];
+  impactMetrics?: ImpactMetricItem[];
+}
 
 function getCapabilityIcon(index: number) {
   const icons = [Package, FileSpreadsheet, BarChart3, Brain, Workflow, Layers];
@@ -88,7 +102,13 @@ function getPartnerIcon(index: number) {
   return <Icon className="w-6 h-6 text-secondary" aria-hidden="true" />;
 }
 
-export function FlagshipPlatformSections() {
+export function FlagshipPlatformSections({
+  ventures = PLATFORM_VENTURES,
+  caseStudies = FIELD_CASE_STUDIES,
+  academyTracks = ACADEMY_TRACKS,
+  partners = ECOSYSTEM_PARTNERS,
+  impactMetrics = IMPACT_METRICS,
+}: FlagshipPlatformSectionsProps) {
   const [ventureFilter, setVentureFilter] = useState<VentureFilter>('all');
   const [cohortReserved, setCohortReserved] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -175,7 +195,7 @@ export function FlagshipPlatformSections() {
     { scope: ventureGridRef, dependencies: [ventureFilter], revertOnUpdate: true }
   );
 
-  const filteredVentures = PLATFORM_VENTURES.filter((v) => {
+  const filteredVentures = ventures.filter((v) => {
     if (ventureFilter === 'all') return true;
     if (ventureFilter === 'live') return v.stage === 'Commercial' || v.stage === 'Active';
     return v.stage === 'Incubation' || v.stage === 'Beta' || v.stage === 'Pilot';
@@ -683,7 +703,7 @@ export function FlagshipPlatformSections() {
               className="inline-flex items-center gap-1 p-1 bg-surface-container rounded-lg border border-border self-start lg:self-auto"
             >
               {[
-                { id: 'all' as VentureFilter, label: 'All (5)' },
+                { id: 'all' as VentureFilter, label: `All (${ventures.length})` },
                 { id: 'live' as VentureFilter, label: 'Commercial' },
                 { id: 'incubation' as VentureFilter, label: 'Incubation & Pilot' },
               ].map((tab) => (
@@ -849,7 +869,7 @@ export function FlagshipPlatformSections() {
               data-reveal-stagger="0.08"
               className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-center"
             >
-              {IMPACT_METRICS.map((metric, idx) => (
+              {impactMetrics.map((metric, idx) => (
                 <div
                   key={metric.label}
                   data-reveal-item
@@ -891,7 +911,7 @@ export function FlagshipPlatformSections() {
               data-reveal-stagger="0.1"
               className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch"
             >
-              {FIELD_CASE_STUDIES.map((cs) => (
+              {caseStudies.map((cs) => (
                 <article
                   key={cs.title}
                   data-reveal-item
@@ -967,7 +987,7 @@ export function FlagshipPlatformSections() {
               data-reveal-stagger="0.08"
               className="flex flex-col gap-4"
             >
-              {ACADEMY_TRACKS.map((track, idx) => {
+              {academyTracks.map((track, idx) => {
                 const Icons = [Award, Terminal, SlidersHorizontal];
                 const Icon = Icons[idx % Icons.length];
                 return (
@@ -1101,7 +1121,7 @@ export function FlagshipPlatformSections() {
             data-reveal-stagger="0.06"
             className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"
           >
-            {ECOSYSTEM_PARTNERS.map((partner, idx) => (
+            {partners.map((partner, idx) => (
               <div
                 key={partner.name}
                 data-reveal-item

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getEntity } from '@/lib/content-schema';
 import {
   deleteRow,
@@ -79,6 +80,9 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
       });
     }
 
+    revalidatePath('/');
+    revalidatePath('/platform');
+
     return NextResponse.json({ data: after, changed: Object.keys(changes) });
   } catch (error) {
     if (isUniqueViolation(error)) {
@@ -114,6 +118,9 @@ export async function DELETE(req: NextRequest, context: RouteContext) {
       userAgent: req.headers.get('user-agent'),
       metadata: { label: before[entity.labelField] ?? null },
     });
+
+    revalidatePath('/');
+    revalidatePath('/platform');
 
     return NextResponse.json({ ok: true, id });
   } catch {
