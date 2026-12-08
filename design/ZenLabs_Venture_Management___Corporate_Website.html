@@ -1,0 +1,840 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenLabs Venture Management, Inc. | Business First. Technology Made Simple.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="60bc45b504ee3ee7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0a1128',
+        'on-primary': '#ffffff',
+        'primary-hover': '#13204a',
+        'secondary': '#0369a1',
+        'on-secondary': '#ffffff',
+        'accent': '#0ea5e9',
+        'sky-light': '#e0f2fe',
+        'neutral': '#f8fafc',
+        'surface': '#ffffff',
+        'on-surface': '#1e293b',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        'background': '#ffffff',
+        'text-primary': '#0a1128',
+        'text-secondary': '#334155',
+        'text-muted': '#64748b',
+        'border': '#e2e8f0',
+        'outline': '#cbd5e1',
+        'border-subtle': '#f1f5f9',
+        'error': '#ef4444',
+        'success': '#10b981',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit': '8px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"League Spartan"', 'sans-serif'],
+        'headline': ['"League Spartan"', 'sans-serif'],
+        'title': ['"League Spartan"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '1.08', fontWeight: '700' }],
+        'display-lg-mobile': ['38px', { lineHeight: '1.12', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '1.15', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '1.2', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '1.25', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.4', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'fast': '150ms',
+        'standard': '250ms',
+      },
+      transitionTimingFunction: {
+        'fast': 'ease-out',
+        'standard': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&amp;family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .bg-grid-architectural {
+      background-image: linear-gradient(to right, rgba(10, 17, 40, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(10, 17, 40, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-sky-light selection:text-primary">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-border">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+        <a href="#home" class="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxUHX6Y2T6tJbdk63_0giHgDsBiPjKlXzZrqNVrkZHWofT6JAUYwquR4iQuP-WCw_RWiEN37g0AcpWt9gnA7qn2P-m3UrvkTM8SYM7pJEChSmU1eZ4WulAh1TVi6BvObBNOIlq2xw2k3OsDEb9QWTd9gt3WZKNjJkDCd6aSvap1JeuOe9Bj4LkkkkDCZUYSgH8bpJEuS8sT5nSNopbnVpdco7SLrcDLNk-C02OQateSqvDe09Vxz_AQkig" alt="ZENLABS by Zeno" class="h-10 w-auto object-contain" data-stitch-original-src="64e6b328c3989d61===../../uploads/logo-bc93ba.jpg">
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+          <a href="#home" class="font-body text-label-lg text-primary hover:text-secondary transition-colors duration-fast" data-design-text-token="label-lg">Home</a>
+          <a href="#about" class="font-body text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-fast" data-design-text-token="label-lg">About ZenLabs</a>
+          <a href="#what-we-do" class="font-body text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-fast" data-design-text-token="label-lg">What We Do</a>
+          <a href="#ventures" class="font-body text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-fast" data-design-text-token="label-lg">Our Ventures</a>
+          <a href="#insights" class="font-body text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-fast" data-design-text-token="label-lg">Insights</a>
+          <a href="#contact" class="font-body text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-fast" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-5 py-2.5 rounded font-body text-label-lg transition-colors duration-fast" data-design-text-token="label-lg">
+            <span>LET&#39;S TALK</span>
+            <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden inline-flex items-center justify-center p-2 rounded border border-border text-primary hover:bg-surface-dim">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-border bg-surface px-6 py-5">
+        <div class="flex flex-col gap-4">
+          <a href="#home" class="font-body text-label-lg text-primary" data-design-text-token="label-lg">Home</a>
+          <a href="#about" class="font-body text-label-lg text-on-surface-variant" data-design-text-token="label-lg">About ZenLabs</a>
+          <a href="#what-we-do" class="font-body text-label-lg text-on-surface-variant" data-design-text-token="label-lg">What We Do</a>
+          <a href="#ventures" class="font-body text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Our Ventures</a>
+          <a href="#insights" class="font-body text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Insights</a>
+          <a href="#contact" class="font-body text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Contact</a>
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-3 rounded font-body text-label-lg" data-design-text-token="label-lg">
+            <span>LET&#39;S TALK</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- SECTION 1: HERO SECTION -->
+      <section id="home" class="bg-surface bg-grid-architectural border-b border-border">
+        <div class="max-w-7xl mx-auto px-6 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start bg-sky-light text-primary px-3.5 py-1.5 rounded">
+              <span class="material-symbols-outlined text-secondary text-body-md">hub</span>
+              <span class="font-body text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">Technology &amp; Digital Transformation Venture Studio</span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-primary tracking-tight text-balance" data-design-text-token="display-lg">
+              BUSINESS FIRST. TECHNOLOGY MADE SIMPLE.
+            </h1>
+
+            <p class="font-body text-body-lg text-text-secondary max-w-prose text-pretty" data-design-text-token="body-lg">
+              We help organizations transform the way they work through practical technology, artificial intelligence, business automation, and people-centered change.
+            </p>
+
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              From understanding business challenges to implementing digital solutions and sustaining transformation, ZenLabs turns possibilities into practical results.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#what-we-do" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-6 py-3.5 rounded font-body text-label-lg transition-colors duration-fast" data-design-text-token="label-lg">
+                <span>EXPLORE OUR SOLUTIONS</span>
+                <span class="material-symbols-outlined text-body-md">arrow_downward</span>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 bg-surface hover:bg-surface-dim text-primary border border-outline px-6 py-3.5 rounded font-body text-label-lg transition-colors duration-fast" data-design-text-token="label-lg">
+                <span>START A CONVERSATION</span>
+                <span class="material-symbols-outlined text-body-md text-secondary">chat_bubble_outline</span>
+              </a>
+            </div>
+
+            <div class="pt-4 border-t border-border flex items-center gap-3">
+              <span class="material-symbols-outlined text-secondary">verified</span>
+              <span class="font-body text-label-lg text-primary" data-design-text-token="label-lg">Iloilo-based. Philippine-built. Built for real-world impact.</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="bg-surface border border-border rounded-lg p-3 shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2E3n_sz9Z5pPM5Ro59qezDt5XZPKFfJKiEenQBp_DjHVGJ0UwBR0fD72Bg1a6yBZJQcwo2VcV0ctJ50VzmdjfzKzSc1GlOY5KVwZNUSK90ZI0WZo8jt8a8kX9AgG1uV0HaPrG2bgIr7FG5VDlUXlrBXkbYANf0HT70DNS8s0-s_zCRjutkv9zXXO72E-CaPJRFrOT2In5OqNMnaNp5Xhfk7DFHyJuf_B5QvrBsEsd7g0Vj67OQZ9L_g" alt="Abstract interconnected digital business ecosystem representing people, processes, AI, data, automation, and platforms" class="w-full h-80 lg:h-96 object-cover rounded" data-stitch-original-src="a47c0c5f8afe1db4===../../images/hero_ecosystem.jpg">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-surface border border-border rounded p-3">
+                <span class="font-body text-label-sm text-secondary block" data-design-text-token="label-sm">STRATEGY</span>
+                <span class="font-headline text-label-lg text-primary" data-design-text-token="label-lg">People &amp; Process</span>
+              </div>
+              <div class="bg-surface border border-border rounded p-3">
+                <span class="font-body text-label-sm text-secondary block" data-design-text-token="label-sm">INTELLIGENCE</span>
+                <span class="font-headline text-label-lg text-primary" data-design-text-token="label-lg">AI &amp; Automation</span>
+              </div>
+              <div class="bg-surface border border-border rounded p-3">
+                <span class="font-body text-label-sm text-secondary block" data-design-text-token="label-sm">OUTCOME</span>
+                <span class="font-headline text-label-lg text-primary" data-design-text-token="label-lg">Sustainable Scale</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: WHO WE ARE -->
+      <section id="about" class="bg-surface-dim border-b border-border">
+        <div class="max-w-7xl mx-auto px-6 py-20 lg:py-24 flex flex-col gap-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-3">
+              <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Who We Are</span>
+              <h2 class="font-headline text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">
+                TECHNOLOGY IS ONLY THE BEGINNING. TRANSFORMATION IS THE GOAL.
+              </h2>
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-5">
+              <p class="font-body text-body-lg text-text-secondary text-pretty" data-design-text-token="body-lg">
+                ZenLabs is a technology and digital transformation venture studio that combines business strategy, artificial intelligence, software engineering, organizational change, and entrepreneurship.
+              </p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                We help organizations move beyond fragmented systems, manual processes, and traditional operating models toward integrated, intelligent, and sustainable ways of working.
+              </p>
+              <div class="bg-surface border border-border rounded-md p-5 flex items-center gap-4">
+                <span class="material-symbols-outlined text-secondary text-headline-md">lightbulb</span>
+                <p class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">
+                  We start with understanding the problem, not selling the technology.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article class="bg-surface border border-border rounded-lg p-7 flex flex-col gap-4 h-full">
+              <div class="w-11 h-11 rounded bg-sky-light flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">business_center</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">BUSINESS FIRST</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Technology must address real business needs.
+              </p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-lg p-7 flex flex-col gap-4 h-full">
+              <div class="w-11 h-11 rounded bg-sky-light flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">groups</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">PEOPLE-CENTERED</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Transformation succeeds when people understand, embrace, and adopt change.
+              </p>
+            </article>
+
+            <article class="bg-surface border border-border rounded-lg p-7 flex flex-col gap-4 h-full">
+              <div class="w-11 h-11 rounded bg-sky-light flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">foundation</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">BUILT TO LAST</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Digital solutions must remain useful, maintainable, scalable, and sustainable.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: WHAT WE DO (FIVE DISCIPLINES) -->
+      <section id="what-we-do" class="bg-surface border-b border-border">
+        <div class="max-w-7xl mx-auto px-6 py-20 lg:py-24 flex flex-col gap-12">
+          <div class="max-w-3xl flex flex-col gap-3">
+            <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">What We Do</span>
+            <h2 class="font-headline text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">
+              FIVE DISCIPLINES. ONE INTEGRATED TRANSFORMATION JOURNEY.
+            </h2>
+          </div>
+
+          <!-- Disciplines 01 - 03 -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- 01 -->
+            <article class="bg-surface-dim border border-border rounded-lg p-7 flex flex-col gap-5 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">01</span>
+                <span class="material-symbols-outlined text-primary">query_stats</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">BUSINESS STRATEGY &amp; ADVISORY</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Help organizations understand where they are, where they want to go, and how technology can help them get there.
+              </p>
+              <ul class="flex flex-col gap-2.5 pt-3 border-t border-border font-body text-body-sm text-text-secondary">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Business process assessment</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Digital readiness assessment</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Business model innovation</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Operational improvement</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Technology strategy</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Digital transformation roadmaps</span></li>
+              </ul>
+            </article>
+
+            <!-- 02 -->
+            <article class="bg-surface-dim border border-border rounded-lg p-7 flex flex-col gap-5 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">02</span>
+                <span class="material-symbols-outlined text-primary">account_tree</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">DIGITAL TRANSFORMATION &amp; BUSINESS AUTOMATION</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Redesign business processes and operating models through integrated digital systems.
+              </p>
+              <ul class="flex flex-col gap-2.5 pt-3 border-t border-border font-body text-body-sm text-text-secondary">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Enterprise Resource Planning (ERP)</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Business management systems</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Sales and inventory management</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Financial and management reporting</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Workflow automation</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Systems integration</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Custom software development</span></li>
+              </ul>
+            </article>
+
+            <!-- 03 -->
+            <article class="bg-surface-dim border border-border rounded-lg p-7 flex flex-col gap-5 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">03</span>
+                <span class="material-symbols-outlined text-primary">neurology</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">ARTIFICIAL INTELLIGENCE &amp; DATA INTELLIGENCE</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Turn emerging AI capabilities into practical business advantages.
+              </p>
+              <ul class="flex flex-col gap-2.5 pt-3 border-t border-border font-body text-body-sm text-text-secondary">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">AI-powered business applications</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">AI agents and business assistants</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Intelligent document processing and OCR</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Data analytics and business intelligence</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Predictive analytics</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">AI-enabled decision support</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-body-md">check</span><span data-design-text-token="body-sm">Process automation</span></li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- 04. Change Management & Organizational Transformation -->
+          <article class="bg-primary text-on-primary rounded-lg p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <div class="flex items-center gap-3">
+                <span class="font-headline text-headline-md text-accent tabular-nums" data-design-text-token="headline-md">04</span>
+                <span class="font-body text-label-sm uppercase tracking-wider text-sky-light" data-design-text-token="label-sm">Change Management &amp; Organizational Transformation</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-primary text-balance" data-design-text-token="headline-md">
+                TECHNOLOGY CHANGES SYSTEMS. PEOPLE MAKE TRANSFORMATION HAPPEN.
+              </h3>
+              <p class="font-body text-body-md text-sky-light text-pretty" data-design-text-token="body-md">
+                Technology adoption requires organizational readiness, leadership commitment, employee participation, and continuous learning.
+              </p>
+              <div class="bg-primary-hover border border-secondary rounded p-4 mt-2">
+                <p class="font-headline text-title-lg text-on-primary text-pretty" data-design-text-token="title-lg">
+                  &#34;We don&#39;t just deploy systems. We help people and organizations successfully transition to new ways of working.&#34;
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-primary-hover rounded p-3.5 flex items-center gap-3">
+                <span class="material-symbols-outlined text-accent">fact_check</span>
+                <span class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Organizational readiness assessment</span>
+              </div>
+              <div class="bg-primary-hover rounded p-3.5 flex items-center gap-3">
+                <span class="material-symbols-outlined text-accent">analytics</span>
+                <span class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Change impact assessment</span>
+              </div>
+              <div class="bg-primary-hover rounded p-3.5 flex items-center gap-3">
+                <span class="material-symbols-outlined text-accent">handshake</span>
+                <span class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Stakeholder engagement</span>
+              </div>
+              <div class="bg-primary-hover rounded p-3.5 flex items-center gap-3">
+                <span class="material-symbols-outlined text-accent">diversity_3</span>
+                <span class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Leadership alignment</span>
+              </div>
+              <div class="bg-primary-hover rounded p-3.5 flex items-center gap-3">
+                <span class="material-symbols-outlined text-accent">campaign</span>
+                <span class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Change communication</span>
+              </div>
+              <div class="bg-primary-hover rounded p-3.5 flex items-center gap-3">
+                <span class="material-symbols-outlined text-accent">school</span>
+                <span class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Workforce capability development</span>
+              </div>
+              <div class="bg-primary-hover rounded p-3.5 flex items-center gap-3">
+                <span class="material-symbols-outlined text-accent">auto_awesome</span>
+                <span class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Digital literacy and AI adoption</span>
+              </div>
+              <div class="bg-primary-hover rounded p-3.5 flex items-center gap-3">
+                <span class="material-symbols-outlined text-accent">co_present</span>
+                <span class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">User training and onboarding</span>
+              </div>
+              <div class="bg-primary-hover rounded p-3.5 flex items-center gap-3">
+                <span class="material-symbols-outlined text-accent">monitoring</span>
+                <span class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Adoption monitoring</span>
+              </div>
+              <div class="bg-primary-hover rounded p-3.5 flex items-center gap-3">
+                <span class="material-symbols-outlined text-accent">trending_up</span>
+                <span class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Continuous improvement</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05. Digital Sustainability -->
+          <article class="bg-surface-dim border border-border rounded-lg p-8 lg:p-10 flex flex-col gap-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+              <div class="lg:col-span-6 flex flex-col gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="font-headline text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">05</span>
+                  <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Digital Sustainability</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">BUILD TODAY. SUSTAIN TOMORROW.</h3>
+              </div>
+              <div class="lg:col-span-6">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Digital transformation should not end at implementation. ZenLabs helps organizations build digital capabilities that remain relevant, accessible, secure, maintainable, scalable, and economically viable over time.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+              <div class="bg-surface border border-border rounded p-5 flex flex-col gap-2 h-full">
+                <span class="material-symbols-outlined text-secondary">deployed_code</span>
+                <h4 class="font-headline text-label-lg text-primary" data-design-text-token="label-lg">TECHNOLOGY SUSTAINABILITY</h4>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Maintainable, scalable, upgradeable, and interoperable systems.</p>
+              </div>
+              <div class="bg-surface border border-border rounded p-5 flex flex-col gap-2 h-full">
+                <span class="material-symbols-outlined text-secondary">payments</span>
+                <h4 class="font-headline text-label-lg text-primary" data-design-text-token="label-lg">ECONOMIC SUSTAINABILITY</h4>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Digital investments that deliver measurable value and remain financially viable.</p>
+              </div>
+              <div class="bg-surface border border-border rounded p-5 flex flex-col gap-2 h-full">
+                <span class="material-symbols-outlined text-secondary">corporate_fare</span>
+                <h4 class="font-headline text-label-lg text-primary" data-design-text-token="label-lg">ORGANIZATIONAL SUSTAINABILITY</h4>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">People, governance, knowledge, and internal capabilities that sustain transformation.</p>
+              </div>
+              <div class="bg-surface border border-border rounded p-5 flex flex-col gap-2 h-full">
+                <span class="material-symbols-outlined text-secondary">shield_lock</span>
+                <h4 class="font-headline text-label-lg text-primary" data-design-text-token="label-lg">RESPONSIBLE DIGITALIZATION</h4>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Secure, ethical, inclusive, accessible, and resource-conscious technology adoption.</p>
+              </div>
+            </div>
+
+            <div class="border-t border-border pt-5 flex items-center gap-3">
+              <span class="material-symbols-outlined text-secondary">sync</span>
+              <p class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">
+                &#34;The goal is not simply to digitize an organization. It is to build its capacity to continuously adapt, innovate, and thrive.&#34;
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 5: OUR TRANSFORMATION FRAMEWORK -->
+      <section class="bg-surface-dim border-b border-border">
+        <div class="max-w-7xl mx-auto px-6 py-20 lg:py-24 flex flex-col gap-12">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="flex flex-col gap-3 max-w-2xl">
+              <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Our Transformation Framework</span>
+              <h2 class="font-headline text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">
+                FROM BUSINESS PROBLEM TO SUSTAINABLE IMPACT.
+              </h2>
+            </div>
+            <div class="inline-flex items-center gap-2 bg-surface border border-border px-4 py-2 rounded">
+              <span class="material-symbols-outlined text-secondary">autorenew</span>
+              <span class="font-body text-label-lg text-primary" data-design-text-token="label-lg">Continuous 7-Stage Transformation Cycle</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            <div class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-sm text-secondary tabular-nums" data-design-text-token="headline-sm">01 — DISCOVER</span>
+                <span class="material-symbols-outlined text-primary">explore</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Understand the organization, its people, processes, challenges, and opportunities.</p>
+            </div>
+
+            <div class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-sm text-secondary tabular-nums" data-design-text-token="headline-sm">02 — ASSESS</span>
+                <span class="material-symbols-outlined text-primary">assessment</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Evaluate business needs, digital maturity, and organizational readiness.</p>
+            </div>
+
+            <div class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-sm text-secondary tabular-nums" data-design-text-token="headline-sm">03 — DESIGN</span>
+                <span class="material-symbols-outlined text-primary">architecture</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Develop the strategy, operating model, technology architecture, and change roadmap.</p>
+            </div>
+
+            <div class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-sm text-secondary tabular-nums" data-design-text-token="headline-sm">04 — BUILD</span>
+                <span class="material-symbols-outlined text-primary">build_circle</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Develop and integrate appropriate digital solutions, AI applications, and automation.</p>
+            </div>
+
+            <div class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-sm text-secondary tabular-nums" data-design-text-token="headline-sm">05 — TRANSFORM</span>
+                <span class="material-symbols-outlined text-primary">published_with_changes</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Prepare stakeholders, manage organizational change, train users, and enable adoption.</p>
+            </div>
+
+            <div class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-sm text-secondary tabular-nums" data-design-text-token="headline-sm">06 — SUSTAIN</span>
+                <span class="material-symbols-outlined text-primary">verified_user</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Establish governance, maintenance, continuous improvement, and long-term ownership.</p>
+            </div>
+
+            <div class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-sm text-secondary tabular-nums" data-design-text-token="headline-sm">07 — SCALE</span>
+                <span class="material-symbols-outlined text-primary">rocket_launch</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Expand successful solutions, optimize performance, and create new opportunities.</p>
+            </div>
+
+            <div class="bg-primary text-on-primary rounded-lg p-6 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-sm uppercase tracking-wider text-sky-light" data-design-text-token="label-sm">Continuous Loop</span>
+                <span class="material-symbols-outlined text-accent">loop</span>
+              </div>
+              <p class="font-body text-body-sm text-sky-light" data-design-text-token="body-sm">
+                Every stage feeds back into Discover &amp; Assess so capabilities evolve alongside your organization.
+              </p>
+              <a href="#contact" class="inline-flex items-center gap-2 font-body text-label-lg text-on-primary hover:text-accent transition-colors duration-fast" data-design-text-token="label-lg">
+                <span>Book a Discovery Session</span>
+                <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: OUR VENTURE PORTFOLIO -->
+      <section id="ventures" class="bg-surface border-b border-border">
+        <div class="max-w-7xl mx-auto px-6 py-20 lg:py-24 flex flex-col gap-12">
+          <div class="max-w-3xl flex flex-col gap-3">
+            <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Our Venture Portfolio</span>
+            <h2 class="font-headline text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">
+              WE DON&#39;T JUST BUILD TECHNOLOGY. WE BUILD VENTURES.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- 1. ZENTERRA -->
+            <article class="bg-surface border border-border rounded-lg overflow-hidden flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSzPaXJk45wTq2DCS_2_JcKcEFMgzPYo6l_sUkA_Fp15TRaDgAbSiKD47-E6qTlh5ApSP3rJ6nfKno6HdW21pzjdLYiedSJHhIId6FW-CT-7eNAEoc4zwvQ5szAM95cCZ5VL3Tz6qbZYl1QRbnxRbsdSKtm1skMD33FaWaxyor8qQyEdghziXfzbZ9IqfFo584LueAA1-meYL6tYZxJytseuD4zFLAkVN4dgsSgNPiYkW7Xszd5JRfGTtT" alt="Zenterra AI-powered community agriculture and intelligent growing systems" class="w-full h-48 object-cover" data-stitch-original-src="d281da2be6619784===../../images/venture_zenterra.jpg">
+              <div class="p-6 flex flex-col justify-between gap-4 flex-1">
+                <div class="flex flex-col gap-2">
+                  <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Agri-Tech &amp; Food Resilience</span>
+                  <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">ZENTERRA</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    AI-powered community agriculture, intelligent growing systems, and food resilience.
+                  </p>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1.5 font-body text-label-lg text-secondary hover:text-primary transition-colors duration-fast" data-design-text-token="label-lg">
+                  <span>Partner with Zenterra</span>
+                  <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 3. BUILDWISE AI -->
+            <article class="bg-surface border border-border rounded-lg overflow-hidden flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCo2kgJg9V75Ikj3G1R8efnsDZWevbEimbYWqMgdrWC0Zx3fH8oz64jqCG-bhPffw0J_6Rj1iVirkcAIbAWS8f1A6n_uo_1rVAqLhR3ylOeKmx3AYbr86hZdJF26oHbhZqImJ4_xzroKKDNaG7n8zTREuPkfab2KjbhgIiHNk15Loykl2XOkxdAtxekB91rBitMppWBF7vqph8eMZAfyiHixqQpIX38E0aTxXSGXAvvJdf9Jz4V-vy7PRJ-3w" alt="Buildwise AI technology-enabled construction management" class="w-full h-48 object-cover" data-stitch-original-src="10fbef0f20918069===../../images/venture_buildwise.jpg">
+              <div class="p-6 flex flex-col justify-between gap-4 flex-1">
+                <div class="flex flex-col gap-2">
+                  <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Construction Intelligence</span>
+                  <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">BUILDWISE AI</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Technology-enabled construction management.
+                  </p>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1.5 font-body text-label-lg text-secondary hover:text-primary transition-colors duration-fast" data-design-text-token="label-lg">
+                  <span>Explore Buildwise AI</span>
+                  <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- 4. ZENCARE -->
+            <article class="bg-surface border border-border rounded-lg overflow-hidden flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5rDzOPN5JumAKKfE3zMFWuWwpppXLwwdea3hSVlYCSC_GeGJBRJC2wNqLceglbODsP9yqMAi1K8H4NX7AiaWuEbe-Gg4JLImHUppEWziIjRlc9SXU0wES9W67JGR_vswJQnj8NLh4mQc3CWJA2YJuTUKYK0iFh36gXjgqAY8yCuCCzQl7_8SGY0wKNXs3z47z_jdCLj5WNBw1SGekxrRwqsoHp3R-n4srMwc5EE2V5hd7f2JNOEiOi_8" alt="ZenCare digital healthcare and clinic management solutions" class="w-full h-48 object-cover" data-stitch-original-src="393fe721c9fa9106===../../images/venture_zencare.jpg">
+              <div class="p-6 flex flex-col justify-between gap-4 flex-1">
+                <div class="flex flex-col gap-2">
+                  <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Healthcare Systems</span>
+                  <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">ZENCARE</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Digital healthcare and clinic management solutions.
+                  </p>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1.5 font-body text-label-lg text-secondary hover:text-primary transition-colors duration-fast" data-design-text-token="label-lg">
+                  <span>Explore ZenCare</span>
+                  <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Strategic Education Technology Partners -->
+          <div class="bg-surface-dim border border-border rounded-lg p-8 lg:p-10 flex flex-col gap-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+              <div class="lg:col-span-6 flex flex-col gap-2">
+                <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Strategic Education Technology Partners</span>
+                <h3 class="font-headline text-headline-md text-primary text-balance" data-design-text-token="headline-md">
+                  A PARTNER OF TEACHAID &amp; FRONTLEARNERS.COM.
+                </h3>
+              </div>
+              <div class="lg:col-span-6">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Together with premier education technology innovators TEACHAID and Frontlearners.com, ZenLabs brings accessible digital learning, AI-assisted teaching tools, and practical capability-building to schools, educators, and communities across the Philippines.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              <article class="bg-surface border border-border rounded-lg p-6 flex flex-col justify-between gap-5 h-full">
+                <div class="flex flex-col gap-4">
+                  <div class="bg-surface border border-border-subtle rounded p-4 flex items-center justify-center h-28">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGoWL3LHQq-GFYqysQNUOlZ1FGlWPj8l7BGSTWBnSbk2qAim8M8W7az-ewSPT0p0IRrLSlLu5LcYK7RQX6iQIwOeb9YSXnTOz1rKOWaegipQJhOiLaInrwrRWCQtF5vSJdPRBH-_WTB0jupxQNwbPRaqTB3x-XdW4JaD6LEGPnJJ3asq0ekGqZlbtaDNRKSk2p63_OX67OvopZ_qF33BJ_07N8IFAKRXg1ufpSu-t-B9CWlYBj-7Ifia5H" alt="TEACHAID logo" class="max-h-14 w-auto object-contain" data-stitch-original-src="ba40a7541c6d10c8===../../uploads/image-3d71d1.png">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">AI-Enabled Teaching &amp; Curriculum Support</span>
+                    <h4 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">TEACHAID</h4>
+                    <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      A premier education technology platform built to equip educators with intelligent lesson design, automated instructional support, and modern classroom tools that elevate teaching quality and student outcomes.
+                    </p>
+                  </div>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1.5 font-body text-label-lg text-secondary hover:text-primary transition-colors duration-fast" data-design-text-token="label-lg">
+                  <span>Partner on EdTech Initiatives</span>
+                  <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+                </a>
+              </article>
+
+              <article class="bg-surface border border-border rounded-lg p-6 flex flex-col justify-between gap-5 h-full">
+                <div class="flex flex-col gap-4">
+                  <div class="bg-surface border border-border-subtle rounded p-4 flex items-center justify-center h-28">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXsa6OVijWqcp152d2xbBDFlRQ0VwMoNbqlzqLK3a6P5x5qtXhDYrQFkNOH0fSpFn83VNyUR2V7K77zr9BvkF_7-pBtzFxjmRBgB8nkc3my2L6yV9jJstaHyMkRV5f6xS8cyq5Gh8K5P_U7eCg9VN8cItnDTLOfBuQrQNcf83EoyWNDVJLAzU5MAijijNx4OrMLvZl7LlcboyTLaDjzv1K2cMVOxibTaTmB7DrIMg9WSNDBXTV-1lyKwOV" alt="FrontLearners Transforming Learning logo" class="max-h-20 w-auto object-contain" data-stitch-original-src="83662631d514adfa===../../uploads/image-b8f62f.png">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Premier Digital Learning Platform</span>
+                    <h4 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">FRONTLEARNERS.COM</h4>
+                    <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      A premier Philippine education technology pioneer delivering offline-capable, curriculum-aligned e-learning systems and interactive digital classrooms that empower students and schools even in low-connectivity communities.
+                    </p>
+                  </div>
+                </div>
+                <a href="https://frontlearners.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-body text-label-lg text-secondary hover:text-primary transition-colors duration-fast" data-design-text-token="label-lg">
+                  <span>Visit Frontlearners.com</span>
+                  <span class="material-symbols-outlined text-body-md">open_in_new</span>
+                </a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: CONTACT & CONSULTATION — START A CONVERSATION -->
+      <section id="insights" class="bg-surface-dim border-b border-border">
+        <div id="contact" class="max-w-7xl mx-auto px-6 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="flex flex-col gap-3">
+              <span class="font-body text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Contact &amp; Consultation</span>
+              <h2 class="font-headline text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">
+                START A CONVERSATION.
+              </h2>
+              <p class="font-headline text-title-lg text-secondary" data-design-text-token="title-lg">
+                YOUR BUSINESS. MADE EASIER.
+              </p>
+              <p class="font-body text-body-md text-text-secondary max-w-prose text-pretty" data-design-text-token="body-md">
+                Connect with our Iloilo City venture studio team to assess your business processes, explore AI and automation opportunities, or co-build a sustainable digital transformation roadmap.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-4 pt-4 border-t border-border">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-secondary mt-0.5">location_on</span>
+                <div class="flex flex-col">
+                  <span class="font-headline text-label-lg text-primary" data-design-text-token="label-lg">Iloilo City Studio</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Western Visayas, Philippines</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-secondary mt-0.5">mail</span>
+                <div class="flex flex-col">
+                  <span class="font-headline text-label-lg text-primary" data-design-text-token="label-lg">Direct Inquiries</span>
+                  <a href="mailto:zeno@zenlabs.me" class="font-body text-body-sm text-secondary hover:text-primary transition-colors duration-fast" data-design-text-token="body-sm">zeno@zenlabs.me</a>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-secondary mt-0.5">schedule</span>
+                <div class="flex flex-col">
+                  <span class="font-headline text-label-lg text-primary" data-design-text-token="label-lg">Consultation Response</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Within 1 business day</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface border border-border rounded-lg p-8 lg:p-10 shadow-sm">
+            <form id="consultation-form" class="flex flex-col gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="flex flex-col gap-1.5">
+                  <label for="contact-name" class="font-body text-label-lg text-primary" data-design-text-token="label-lg">Full Name</label>
+                  <input id="contact-name" name="name" type="text" required placeholder="e.g. Maria Santos" class="w-full bg-surface border border-border focus:border-secondary focus:ring-1 focus:ring-secondary rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-text-muted">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="contact-email" class="font-body text-label-lg text-primary" data-design-text-token="label-lg">Work Email</label>
+                  <input id="contact-email" name="email" type="email" required placeholder="maria@organization.ph" class="w-full bg-surface border border-border focus:border-secondary focus:ring-1 focus:ring-secondary rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-text-muted">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="flex flex-col gap-1.5">
+                  <label for="contact-org" class="font-body text-label-lg text-primary" data-design-text-token="label-lg">Organization / Company</label>
+                  <input id="contact-org" name="organization" type="text" placeholder="Company, LGU, or Institution" class="w-full bg-surface border border-border focus:border-secondary focus:ring-1 focus:ring-secondary rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-text-muted">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="contact-topic" class="font-body text-label-lg text-primary" data-design-text-token="label-lg">Area of Interest</label>
+                  <select id="contact-topic" name="topic" class="w-full bg-surface border border-border focus:border-secondary focus:ring-1 focus:ring-secondary rounded px-3.5 py-2.5 font-body text-body-md text-on-surface">
+                    <option value="strategy">Business Strategy &amp; Advisory</option>
+                    <option value="automation">Digital Transformation &amp; Automation</option>
+                    <option value="ai">Artificial Intelligence &amp; Data Intelligence</option>
+                    <option value="change">Change Management &amp; Training</option>
+                    <option value="ventures">Venture Partnership (Zenterra / Buildwise AI / ZenCare)</option>
+                    <option value="edtech">EdTech Partnership (FrontLearners / TEACHAID)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="contact-message" class="font-body text-label-lg text-primary" data-design-text-token="label-lg">How can we help?</label>
+                <textarea id="contact-message" name="message" rows="4" required placeholder="Tell us about your business challenge, goals, or timeline..." class="w-full bg-surface border border-border focus:border-secondary focus:ring-1 focus:ring-secondary rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-text-muted"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">We start by understanding your problem, not selling technology.</span>
+                <button type="submit" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded font-body text-label-lg transition-colors duration-fast" data-design-text-token="label-lg">
+                  <span>START A CONVERSATION</span>
+                  <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="consultation-success" class="hidden flex-col gap-4 py-6">
+              <div class="w-12 h-12 rounded bg-sky-light flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined">check_circle</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Conversation Request Received</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Thank you for reaching out to ZenLabs Venture Management, Inc. Our team in Iloilo City will review your inquiry and follow up within one business day.
+              </p>
+              <button id="consultation-reset" type="button" class="self-start inline-flex items-center gap-2 border border-outline bg-surface hover:bg-surface-dim text-primary px-4 py-2 rounded font-body text-label-lg transition-colors duration-fast" data-design-text-token="label-lg">
+                <span>Send Another Inquiry</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- CORPORATE FOOTER -->
+    <footer class="bg-surface">
+      <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxUHX6Y2T6tJbdk63_0giHgDsBiPjKlXzZrqNVrkZHWofT6JAUYwquR4iQuP-WCw_RWiEN37g0AcpWt9gnA7qn2P-m3UrvkTM8SYM7pJEChSmU1eZ4WulAh1TVi6BvObBNOIlq2xw2k3OsDEb9QWTd9gt3WZKNjJkDCd6aSvap1JeuOe9Bj4LkkkkDCZUYSgH8bpJEuS8sT5nSNopbnVpdco7SLrcDLNk-C02OQateSqvDe09Vxz_AQkig" alt="ZENLABS by Zeno" class="h-8 w-auto object-contain self-start" data-stitch-original-src="64e6b328c3989d61===../../uploads/logo-bc93ba.jpg">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            ZenLabs Venture Management, Inc. — Iloilo City, Philippines
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 font-body text-body-sm text-on-surface-variant">
+          <a href="#about" class="hover:text-primary" data-design-text-token="body-sm">About ZenLabs</a>
+          <a href="#what-we-do" class="hover:text-primary" data-design-text-token="body-sm">What We Do</a>
+          <a href="#ventures" class="hover:text-primary" data-design-text-token="body-sm">Our Ventures</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      var form = document.getElementById('consultation-form');
+      var successBox = document.getElementById('consultation-success');
+      var resetBtn = document.getElementById('consultation-reset');
+      if (form && successBox) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          form.classList.add('hidden');
+          successBox.classList.remove('hidden');
+          successBox.classList.add('flex');
+        });
+      }
+      if (resetBtn && form && successBox) {
+        resetBtn.addEventListener('click', function () {
+          form.reset();
+          successBox.classList.add('hidden');
+          successBox.classList.remove('flex');
+          form.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
