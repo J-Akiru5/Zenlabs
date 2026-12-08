@@ -35,7 +35,40 @@ requires cannot be bundled.
 | POST | `/api/admin/login` | public | Email + password → session cookie |
 | POST | `/api/admin/logout` | admin | Destroy the session |
 | GET | `/api/admin/me` | admin | Current user |
+| GET | `/api/admin/audit` | admin | Audit trail; `?action=&entity=&limit=&offset=` |
 | PATCH | `/api/admin/consultations/:id` | admin | Set `status` (`new`, `contacted`, `qualified`, `archived`) |
+
+## Admin UI
+
+| Route | Purpose |
+| --- | --- |
+| `/admin/login` | Sign-in form (redirects to `/admin` when already signed in) |
+| `/admin` | Consultation queue with inline status changes |
+| `/admin/audit` | Latest 150 audit events |
+
+The `(dashboard)` route group holds the guarded layout: it reads the session
+cookie server-side and redirects unauthenticated visitors to `/admin/login`.
+Pages query Postgres directly through `lib/db`; only mutations go through the API.
+There is no middleware because the guard needs database access, which the Edge
+runtime cannot provide.
+
+## Audit trail
+
+`audit_log` is append-only and written by `lib/audit.ts`:
+
+| Action | Entity | Metadata |
+| --- | --- | --- |
+| `admin.login` | `admin_session` | — |
+| `admin.login.failed` | `app_user` | `reason` |
+| `admin.logout` | `admin_session` | — |
+| `consultation.created` | `consultation` | `variant`, `topic`, `source` |
+| `consultation.status.changed` | `consultation` | `from`, `to` |
+
+Design notes: the actor's email is denormalised so the trail survives account
+deletion, and `recordAudit` swallows its own errors — an unavailable audit table
+must never fail a login or a lead update. If auditing ever becomes
+compliance-critical, move it to a durable queue rather than making it
+transactional.
 
 ### POST /api/consultations
 
