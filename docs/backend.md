@@ -36,6 +36,29 @@ requires cannot be bundled.
 | POST | `/api/admin/logout` | admin | Destroy the session |
 | GET | `/api/admin/me` | admin | Current user |
 | GET | `/api/admin/audit` | admin | Audit trail; `?action=&entity=&limit=&offset=` |
+| GET | `/api/admin/content/:entity` | admin | List content records |
+| POST | `/api/admin/content/:entity` | admin | Create a content record |
+| GET | `/api/admin/content/:entity/:id` | admin | Read one record |
+| PATCH | `/api/admin/content/:entity/:id` | admin | Update supplied fields |
+| DELETE | `/api/admin/content/:entity/:id` | admin | Delete a record |
+
+## Content CRUD
+
+`lib/content-schema.ts` is the single registry describing every editable entity:
+table, ordering, and field definitions (type, required, max length, select
+options). It has no dependencies, so the same file feeds the server (SQL and
+validation) and the client (form rendering).
+
+Editable entities: `ventures`, `insights`, `case-studies`, `academy-tracks`,
+`partners`, `impact-metrics`.
+
+Table and column names are interpolated into SQL, so they are taken **only** from
+the registry and guarded by an identifier regex in `lib/content-store.ts`. Values
+always go through `$n` parameters. `validateInput` enforces required fields, max
+lengths, select options, and date format, returning `422` with per-field errors.
+
+A duplicate slug returns `409`. Updates compute a field-level before/after diff
+for the audit trail.
 | PATCH | `/api/admin/consultations/:id` | admin | Set `status` (`new`, `contacted`, `qualified`, `archived`) |
 
 ## Admin UI
@@ -63,6 +86,9 @@ runtime cannot provide.
 | `admin.logout` | `admin_session` | — |
 | `consultation.created` | `consultation` | `variant`, `topic`, `source` |
 | `consultation.status.changed` | `consultation` | `from`, `to` |
+| `content.created` | entity key | `label` |
+| `content.updated` | entity key | `label`, `changed` (field → from/to) |
+| `content.deleted` | entity key | `label` |
 
 Design notes: the actor's email is denormalised so the trail survives account
 deletion, and `recordAudit` swallows its own errors — an unavailable audit table
