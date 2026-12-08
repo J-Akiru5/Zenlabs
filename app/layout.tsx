@@ -46,12 +46,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${leagueSpartan.variable} ${openSans.variable} ${jetbrainsMono.variable}`}
     >
       <body
         suppressHydrationWarning
         className="bg-surface text-on-surface font-body antialiased selection:bg-sky-light selection:text-primary"
       >
+        {/* Marks the document as JS-capable before paint so the animation
+            initial states never hide content when JavaScript is unavailable. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.setAttribute('data-js', 'true');",
+          }}
+        />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

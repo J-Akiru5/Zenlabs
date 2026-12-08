@@ -1,8 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'motion/react';
 import {
   Activity,
   ArrowDown,
@@ -43,6 +42,7 @@ import {
 } from 'lucide-react';
 import { ResilientImage } from '@/components/ResilientImage';
 import { ConsultationForm } from '@/components/ConsultationForm';
+import { useSectionReveals } from '@/components/anim/useSectionReveals';
 import {
   CHANGE_MANAGEMENT_CAPABILITIES,
   CORE_DISCIPLINES,
@@ -117,6 +117,9 @@ function getStageIcon(num: string) {
 export function CorporateHomeSections() {
   const [selectedTopic, setSelectedTopic] = useState('strategy');
   const [activeStage, setActiveStage] = useState('01');
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useSectionReveals(rootRef);
 
   const handleInquiryTopic = (topic: string) => {
     setSelectedTopic(topic);
@@ -127,38 +130,45 @@ export function CorporateHomeSections() {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="flex flex-col"
-    >
+    <div ref={rootRef} className="flex flex-col">
       {/* SECTION 1: HERO SECTION (Exact Stitch Corporate Parity) */}
       <section id="home" className="bg-surface bg-grid-architectural border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col gap-6">
-            <div className="inline-flex items-center gap-2 self-start bg-sky-light text-primary px-3.5 py-1.5 rounded">
+            <div
+              data-hero-item
+              className="inline-flex items-center gap-2 self-start bg-sky-light text-primary px-3.5 py-1.5 rounded"
+            >
               <Network className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
               <span className="font-body text-xs font-semibold uppercase tracking-wider text-primary">
                 Technology &amp; Digital Transformation Venture Studio
               </span>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold text-primary tracking-tight leading-[1.08] text-balance">
+            <h1
+              data-hero-item
+              className="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold text-primary tracking-tight leading-[1.08] text-balance"
+            >
               BUSINESS FIRST. TECHNOLOGY MADE SIMPLE.
             </h1>
 
-            <p className="font-body text-lg text-text-secondary max-w-prose leading-relaxed">
+            <p
+              data-hero-item
+              className="font-body text-lg text-text-secondary max-w-prose leading-relaxed"
+            >
               We help organizations transform the way they work through practical technology,
               artificial intelligence, business automation, and people-centered change.
             </p>
 
-            <p className="font-body text-base text-on-surface-variant max-w-prose leading-relaxed">
+            <p
+              data-hero-item
+              className="font-body text-base text-on-surface-variant max-w-prose leading-relaxed"
+            >
               From understanding business challenges to implementing digital solutions and
               sustaining transformation, ZenLabs turns possibilities into practical results.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div data-hero-item className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#what-we-do"
                 className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-6 py-3.5 rounded font-body text-sm font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap"
@@ -175,14 +185,17 @@ export function CorporateHomeSections() {
               </a>
             </div>
 
-            <div className="pt-4 border-t border-border flex items-center gap-3 text-sm font-semibold text-primary">
+            <div
+              data-hero-item
+              className="pt-4 border-t border-border flex items-center gap-3 text-sm font-semibold text-primary"
+            >
               <BadgeCheck className="w-5 h-5 text-secondary shrink-0" aria-hidden="true" />
               <span>Iloilo-based. Philippine-built. Built for real-world impact.</span>
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col gap-4">
-            <div className="bg-surface border border-border rounded-lg p-3 shadow-sm">
+          <div data-hero-item className="lg:col-span-5 flex flex-col gap-4">
+            <div data-float className="bg-surface border border-border rounded-lg p-3 shadow-sm">
               <div className="relative w-full h-72 sm:h-80 lg:h-96 overflow-hidden rounded">
                 <ResilientImage
                   src={STITCH_ASSETS.heroEcosystem}
@@ -232,27 +245,39 @@ export function CorporateHomeSections() {
       <section id="about" className="bg-surface-dim border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-20 lg:py-24 flex flex-col gap-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-5 flex flex-col gap-3">
-              <span className="font-body text-xs font-semibold uppercase tracking-wider text-secondary">
+            <div data-reveal-group className="lg:col-span-5 flex flex-col gap-3">
+              <span
+                data-reveal-item
+                className="font-body text-xs font-semibold uppercase tracking-wider text-secondary"
+              >
                 Who We Are
               </span>
-              <h2 className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.15] text-balance">
+              <h2
+                data-reveal-item
+                className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.15] text-balance"
+              >
                 TECHNOLOGY IS ONLY THE BEGINNING. TRANSFORMATION IS THE GOAL.
               </h2>
             </div>
 
-            <div className="lg:col-span-7 flex flex-col gap-5">
-              <p className="font-body text-lg text-text-secondary leading-relaxed">
+            <div data-reveal-group className="lg:col-span-7 flex flex-col gap-5">
+              <p data-reveal-item className="font-body text-lg text-text-secondary leading-relaxed">
                 ZenLabs is a technology and digital transformation venture studio that combines
                 business strategy, artificial intelligence, software engineering, organizational
                 change, and entrepreneurship.
               </p>
-              <p className="font-body text-base text-on-surface-variant leading-relaxed">
+              <p
+                data-reveal-item
+                className="font-body text-base text-on-surface-variant leading-relaxed"
+              >
                 We help organizations move beyond fragmented systems, manual processes, and
                 traditional operating models toward integrated, intelligent, and sustainable ways
                 of working.
               </p>
-              <div className="bg-surface border border-border rounded-md p-5 flex items-center gap-4">
+              <div
+                data-reveal-item
+                className="bg-surface border border-border rounded-md p-5 flex items-center gap-4"
+              >
                 <Lightbulb className="w-6 h-6 text-secondary shrink-0" aria-hidden="true" />
                 <p className="font-display text-lg font-semibold text-primary">
                   We start with understanding the problem, not selling the technology.
@@ -261,8 +286,15 @@ export function CorporateHomeSections() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <article className="bg-surface border border-border rounded-lg p-7 flex flex-col gap-4 h-full">
+          <div
+            data-reveal-group
+            data-reveal-stagger="0.1"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
+          >
+            <article
+              data-reveal-item
+              className="bg-surface border border-border rounded-lg p-7 flex flex-col gap-4 h-full"
+            >
               <div className="w-11 h-11 rounded bg-sky-light flex items-center justify-center text-primary">
                 <Briefcase className="w-5 h-5" aria-hidden="true" />
               </div>
@@ -272,7 +304,10 @@ export function CorporateHomeSections() {
               </p>
             </article>
 
-            <article className="bg-surface border border-border rounded-lg p-7 flex flex-col gap-4 h-full">
+            <article
+              data-reveal-item
+              className="bg-surface border border-border rounded-lg p-7 flex flex-col gap-4 h-full"
+            >
               <div className="w-11 h-11 rounded bg-sky-light flex items-center justify-center text-primary">
                 <Users className="w-5 h-5" aria-hidden="true" />
               </div>
@@ -282,7 +317,10 @@ export function CorporateHomeSections() {
               </p>
             </article>
 
-            <article className="bg-surface border border-border rounded-lg p-7 flex flex-col gap-4 h-full">
+            <article
+              data-reveal-item
+              className="bg-surface border border-border rounded-lg p-7 flex flex-col gap-4 h-full"
+            >
               <div className="w-11 h-11 rounded bg-sky-light flex items-center justify-center text-primary">
                 <Building2 className="w-5 h-5" aria-hidden="true" />
               </div>
@@ -298,20 +336,31 @@ export function CorporateHomeSections() {
       {/* SECTION 3: WHAT WE DO (FIVE DISCIPLINES) */}
       <section id="what-we-do" className="bg-surface border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-20 lg:py-24 flex flex-col gap-12">
-          <div className="max-w-3xl flex flex-col gap-3">
-            <span className="font-body text-xs font-semibold uppercase tracking-wider text-secondary">
+          <div data-reveal-group className="max-w-3xl flex flex-col gap-3">
+            <span
+              data-reveal-item
+              className="font-body text-xs font-semibold uppercase tracking-wider text-secondary"
+            >
               What We Do
             </span>
-            <h2 className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.15] text-balance">
+            <h2
+              data-reveal-item
+              className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.15] text-balance"
+            >
               FIVE DISCIPLINES. ONE INTEGRATED TRANSFORMATION JOURNEY.
             </h2>
           </div>
 
           {/* Disciplines 01 - 03 */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <div
+            data-reveal-group
+            data-reveal-stagger="0.1"
+            className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch"
+          >
             {CORE_DISCIPLINES.map((discipline) => (
               <article
                 key={discipline.id}
+                data-reveal-item
                 className="bg-surface-dim border border-border rounded-lg p-7 flex flex-col gap-5 h-full"
               >
                 <div className="flex items-center justify-between">
@@ -326,9 +375,13 @@ export function CorporateHomeSections() {
                 <p className="font-body text-base text-on-surface-variant leading-relaxed">
                   {discipline.description}
                 </p>
-                <ul className="flex flex-col gap-2.5 pt-4 mt-auto border-t border-border font-body text-sm text-text-secondary">
+                <ul
+                  data-reveal-group
+                  data-reveal-stagger="0.05"
+                  className="flex flex-col gap-2.5 pt-4 mt-auto border-t border-border font-body text-sm text-text-secondary"
+                >
                   {discipline.items.map((item) => (
-                    <li key={item} className="flex items-center gap-2">
+                    <li key={item} data-reveal-item className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
@@ -340,7 +393,7 @@ export function CorporateHomeSections() {
 
           {/* 04. Change Management & Organizational Transformation */}
           <article className="bg-primary text-on-primary rounded-lg p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 flex flex-col gap-4">
+            <div data-reveal className="lg:col-span-5 flex flex-col gap-4">
               <div className="flex items-center gap-3">
                 <span className="font-display text-3xl font-bold text-accent tabular-nums">
                   04
@@ -364,10 +417,15 @@ export function CorporateHomeSections() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div
+              data-reveal-group
+              data-reveal-stagger="0.03"
+              className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3"
+            >
               {CHANGE_MANAGEMENT_CAPABILITIES.map((cap, idx) => (
                 <div
                   key={cap}
+                  data-reveal-item
                   className="bg-primary-hover rounded p-3.5 flex items-center gap-3"
                 >
                   {getChangeIcon(idx)}
@@ -379,8 +437,12 @@ export function CorporateHomeSections() {
 
           {/* 05. Digital Sustainability */}
           <article className="bg-surface-dim border border-border rounded-lg p-8 lg:p-10 flex flex-col gap-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-              <div className="lg:col-span-6 flex flex-col gap-2">
+            <div
+              data-reveal-group
+              data-reveal-stagger="0.1"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end"
+            >
+              <div data-reveal-item className="lg:col-span-6 flex flex-col gap-2">
                 <div className="flex items-center gap-3">
                   <span className="font-display text-3xl font-bold text-secondary tabular-nums">
                     05
@@ -393,7 +455,7 @@ export function CorporateHomeSections() {
                   BUILD TODAY. SUSTAIN TOMORROW.
                 </h3>
               </div>
-              <div className="lg:col-span-6">
+              <div data-reveal-item className="lg:col-span-6">
                 <p className="font-body text-base text-on-surface-variant leading-relaxed">
                   Digital transformation should not end at implementation. ZenLabs helps
                   organizations build digital capabilities that remain relevant, accessible,
@@ -402,10 +464,15 @@ export function CorporateHomeSections() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+            <div
+              data-reveal-group
+              data-reveal-stagger="0.08"
+              className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch"
+            >
               {SUSTAINABILITY_PILLARS.map((pillar) => (
                 <div
                   key={pillar.title}
+                  data-reveal-item
                   className="bg-surface border border-border rounded p-5 flex flex-col gap-2 h-full"
                 >
                   {getSustainabilityIcon(pillar.icon)}
@@ -419,7 +486,7 @@ export function CorporateHomeSections() {
               ))}
             </div>
 
-            <div className="border-t border-border pt-5 flex items-center gap-3">
+            <div data-reveal className="border-t border-border pt-5 flex items-center gap-3">
               <RefreshCw className="w-5 h-5 text-secondary shrink-0" aria-hidden="true" />
               <p className="font-display text-lg font-semibold text-primary">
                 &ldquo;The goal is not simply to digitize an organization. It is to build its
@@ -434,15 +501,24 @@ export function CorporateHomeSections() {
       <section id="framework" className="bg-surface-dim border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-20 lg:py-24 flex flex-col gap-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="flex flex-col gap-3 max-w-2xl">
-              <span className="font-body text-xs font-semibold uppercase tracking-wider text-secondary">
+            <div data-reveal-group className="flex flex-col gap-3 max-w-2xl">
+              <span
+                data-reveal-item
+                className="font-body text-xs font-semibold uppercase tracking-wider text-secondary"
+              >
                 Our Transformation Framework
               </span>
-              <h2 className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.15] text-balance">
+              <h2
+                data-reveal-item
+                className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.15] text-balance"
+              >
                 FROM BUSINESS PROBLEM TO SUSTAINABLE IMPACT.
               </h2>
             </div>
-            <div className="inline-flex items-center gap-2 bg-surface border border-border px-4 py-2 rounded self-start lg:self-auto">
+            <div
+              data-reveal
+              className="inline-flex items-center gap-2 bg-surface border border-border px-4 py-2 rounded self-start lg:self-auto"
+            >
               <RefreshCw className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
               <span className="font-body text-sm font-semibold text-primary whitespace-nowrap">
                 Continuous 7-Stage Transformation Cycle
@@ -450,13 +526,18 @@ export function CorporateHomeSections() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          <div
+            data-reveal-group
+            data-reveal-stagger="0.06"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch"
+          >
             {TRANSFORMATION_STAGES.map((stage) => {
               const isSelected = activeStage === stage.num;
               return (
                 <button
                   key={stage.num}
                   type="button"
+                  data-reveal-item
                   onClick={() => setActiveStage(stage.num)}
                   className={`text-left rounded-lg p-6 flex flex-col gap-3 h-full border transition-colors duration-150 ${
                     isSelected
@@ -477,7 +558,10 @@ export function CorporateHomeSections() {
               );
             })}
 
-            <div className="bg-primary text-on-primary rounded-lg p-6 flex flex-col justify-between gap-4 h-full">
+            <div
+              data-reveal-item
+              className="bg-primary text-on-primary rounded-lg p-6 flex flex-col justify-between gap-4 h-full"
+            >
               <div className="flex items-center justify-between">
                 <span className="font-body text-xs font-semibold uppercase tracking-wider text-sky-light">
                   Continuous Loop
@@ -505,17 +589,24 @@ export function CorporateHomeSections() {
       <section id="ventures" className="bg-surface border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-20 lg:py-24 flex flex-col gap-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-3xl flex flex-col gap-3">
-              <span className="font-body text-xs font-semibold uppercase tracking-wider text-secondary">
+            <div data-reveal-group className="max-w-3xl flex flex-col gap-3">
+              <span
+                data-reveal-item
+                className="font-body text-xs font-semibold uppercase tracking-wider text-secondary"
+              >
                 Our Venture Portfolio
               </span>
-              <h2 className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.15] text-balance">
+              <h2
+                data-reveal-item
+                className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.15] text-balance"
+              >
                 WE DON&apos;T JUST BUILD TECHNOLOGY. WE BUILD VENTURES.
               </h2>
             </div>
 
             <Link
               href="/platform"
+              data-reveal
               className="inline-flex items-center gap-2 bg-surface-dim hover:bg-surface-container border border-border text-primary px-5 py-2.5 rounded font-body text-sm font-semibold transition-colors duration-150 self-start lg:self-auto whitespace-nowrap"
             >
               <span>Explore Flagship Bulig.ai &amp; All 5 Ventures</span>
@@ -523,10 +614,15 @@ export function CorporateHomeSections() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <div
+            data-reveal-group
+            data-reveal-stagger="0.1"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
+          >
             {CORPORATE_VENTURES.map((venture) => (
               <article
                 key={venture.id}
+                data-reveal-item
                 className="bg-surface border border-border rounded-lg overflow-hidden flex flex-col h-full"
               >
                 <div className="relative w-full h-48 bg-surface-container">
@@ -570,8 +666,12 @@ export function CorporateHomeSections() {
 
           {/* Strategic Education Technology Partners */}
           <div className="bg-surface-dim border border-border rounded-lg p-8 lg:p-10 flex flex-col gap-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-              <div className="lg:col-span-6 flex flex-col gap-2">
+            <div
+              data-reveal-group
+              data-reveal-stagger="0.1"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end"
+            >
+              <div data-reveal-item className="lg:col-span-6 flex flex-col gap-2">
                 <span className="font-body text-xs font-semibold uppercase tracking-wider text-secondary">
                   Strategic Education Technology Partners
                 </span>
@@ -579,7 +679,7 @@ export function CorporateHomeSections() {
                   A PARTNER OF TEACHAID &amp; FRONTLEARNERS.COM.
                 </h3>
               </div>
-              <div className="lg:col-span-6">
+              <div data-reveal-item className="lg:col-span-6">
                 <p className="font-body text-base text-on-surface-variant leading-relaxed">
                   Together with premier education technology innovators TEACHAID and
                   Frontlearners.com, ZenLabs brings accessible digital learning, AI-assisted
@@ -589,8 +689,15 @@ export function CorporateHomeSections() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-              <article className="bg-surface border border-border rounded-lg p-6 flex flex-col justify-between gap-5 h-full">
+            <div
+              data-reveal-group
+              data-reveal-stagger="0.1"
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"
+            >
+              <article
+                data-reveal-item
+                className="bg-surface border border-border rounded-lg p-6 flex flex-col justify-between gap-5 h-full"
+              >
                 <div className="flex flex-col gap-4">
                   <div className="bg-surface border border-border-subtle rounded p-4 flex items-center justify-center h-28">
                     <ResilientImage
@@ -625,7 +732,10 @@ export function CorporateHomeSections() {
                 </button>
               </article>
 
-              <article className="bg-surface border border-border rounded-lg p-6 flex flex-col justify-between gap-5 h-full">
+              <article
+                data-reveal-item
+                className="bg-surface border border-border rounded-lg p-6 flex flex-col justify-between gap-5 h-full"
+              >
                 <div className="flex flex-col gap-4">
                   <div className="bg-surface border border-border-subtle rounded p-4 flex items-center justify-center h-28">
                     <ResilientImage
@@ -671,16 +781,23 @@ export function CorporateHomeSections() {
       <section id="insights" className="bg-surface-dim border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-20 lg:py-24 flex flex-col gap-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl flex flex-col gap-3">
-              <span className="font-body text-xs font-semibold uppercase tracking-wider text-secondary">
+            <div data-reveal-group className="max-w-2xl flex flex-col gap-3">
+              <span
+                data-reveal-item
+                className="font-body text-xs font-semibold uppercase tracking-wider text-secondary"
+              >
                 Insights &amp; Field Proof
               </span>
-              <h2 className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.15] text-balance">
+              <h2
+                data-reveal-item
+                className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.15] text-balance"
+              >
                 PRACTICAL PERSPECTIVES FROM REAL-WORLD TRANSFORMATIONS.
               </h2>
             </div>
 
             <Link
+              data-reveal
               href="/platform#impact-metrics"
               className="inline-flex items-center gap-2 font-body text-sm font-semibold text-secondary hover:text-primary transition-colors duration-150 self-start lg:self-auto whitespace-nowrap"
             >
@@ -689,10 +806,15 @@ export function CorporateHomeSections() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <div
+            data-reveal-group
+            data-reveal-stagger="0.1"
+            className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch"
+          >
             {CORPORATE_INSIGHTS.map((insight) => (
               <article
                 key={insight.title}
+                data-reveal-item
                 className="bg-surface border border-border rounded-lg p-7 flex flex-col justify-between gap-5 h-full"
               >
                 <div className="flex flex-col gap-3">
@@ -731,8 +853,12 @@ export function CorporateHomeSections() {
       {/* SECTION 7: CONTACT & CONSULTATION */}
       <section id="contact" className="bg-surface">
         <div className="max-w-7xl mx-auto px-6 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="flex flex-col gap-3">
+          <div
+            data-reveal-group
+            data-reveal-stagger="0.1"
+            className="lg:col-span-5 flex flex-col gap-6"
+          >
+            <div data-reveal-item className="flex flex-col gap-3">
               <span className="font-body text-xs font-semibold uppercase tracking-wider text-secondary">
                 Contact &amp; Consultation
               </span>
@@ -749,7 +875,7 @@ export function CorporateHomeSections() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 pt-4 border-t border-border">
+            <div data-reveal-item className="flex flex-col gap-4 pt-4 border-t border-border">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-secondary mt-0.5 shrink-0" aria-hidden="true" />
                 <div className="flex flex-col">
@@ -798,6 +924,6 @@ export function CorporateHomeSections() {
           </div>
         </div>
       </section>
-    </motion.div>
+    </div>
   );
 }

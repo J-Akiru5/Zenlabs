@@ -44,3 +44,23 @@
     linear-gradient(to bottom, rgba(10, 17, 40, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+/*
+ * GSAP initial states.
+ * Applied only when motion is allowed and the document is JS-capable, so
+ * reduced-motion visitors and no-JS visitors see final states before
+ * hydration. The animation layer clears these with inline styles.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js] [data-hero-item],
+  html[data-js] [data-reveal],
+  html[data-js] [data-reveal-item],
+  html[data-js] [data-venture-card] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  html[data-js] [data-hero-item] {
+    transform: translate3d(0, 22px, 0);
+  }
+}

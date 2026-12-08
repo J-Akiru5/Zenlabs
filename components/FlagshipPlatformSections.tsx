@@ -1,8 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'motion/react';
 import {
   ArrowRight,
   Award,
@@ -44,6 +43,12 @@ import {
 } from 'lucide-react';
 import { BuligDashboard } from '@/components/BuligDashboard';
 import { ConsultationForm } from '@/components/ConsultationForm';
+import { gsap, ScrollTrigger, useGSAP } from '@/components/anim/gsap';
+import {
+  MOTION_QUERY,
+  REDUCED_MOTION_QUERY,
+  useSectionReveals,
+} from '@/components/anim/useSectionReveals';
 import {
   ACADEMY_TRACKS,
   ECOSYSTEM_PARTNERS,
@@ -86,6 +91,89 @@ function getPartnerIcon(index: number) {
 export function FlagshipPlatformSections() {
   const [ventureFilter, setVentureFilter] = useState<VentureFilter>('all');
   const [cohortReserved, setCohortReserved] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const ventureGridRef = useRef<HTMLDivElement>(null);
+  const venturesRevealed = useRef(false);
+
+  useSectionReveals(rootRef);
+
+  // The venture grid is filtered at runtime, so it cannot use a one-shot
+  // scroll reveal: newly mounted cards would stay hidden. This hook reveals
+  // the grid on first scroll and re-staggers it whenever the filter changes.
+  useGSAP(
+    () => {
+      const grid = ventureGridRef.current;
+      if (!grid) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add(MOTION_QUERY, () => {
+        const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-venture-card]'));
+        if (!cards.length) return;
+
+        if (venturesRevealed.current) {
+          gsap.fromTo(
+            cards,
+            { opacity: 0, y: 14 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.45,
+              ease: 'power2.out',
+              stagger: 0.06,
+              overwrite: true,
+            }
+          );
+          // A different filter changes the grid height, which moves every
+          // ScrollTrigger below this section.
+          ScrollTrigger.refresh();
+          return;
+        }
+
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            ease: 'power2.out',
+            stagger: 0.07,
+            overwrite: true,
+            scrollTrigger: {
+              trigger: grid,
+              start: 'top 80%',
+              once: true,
+              onEnter: () => {
+                venturesRevealed.current = true;
+              },
+              onRefresh: (self) => {
+                if (self.progress > 0) {
+                  venturesRevealed.current = true;
+                  self.animation?.play();
+                }
+              },
+            },
+          }
+        );
+      });
+
+      mm.add(REDUCED_MOTION_QUERY, () => {
+        venturesRevealed.current = true;
+        const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-venture-card]'));
+        if (cards.length) {
+          gsap.set(cards, {
+            opacity: 1,
+            y: 0,
+            clearProps: 'transform',
+          });
+        }
+      });
+
+      return () => mm.revert();
+    },
+    { scope: ventureGridRef, dependencies: [ventureFilter], revertOnUpdate: true }
+  );
 
   const filteredVentures = PLATFORM_VENTURES.filter((v) => {
     if (ventureFilter === 'all') return true;
@@ -94,32 +182,36 @@ export function FlagshipPlatformSections() {
   });
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="flex flex-col"
-    >
+    <div ref={rootRef} className="flex flex-col">
       {/* 1. PLATFORM HERO SECTION */}
       <section className="w-full bg-surface bg-grid-architectural border-b border-border py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 flex flex-col gap-6">
-              <span className="font-body text-xs sm:text-sm font-semibold text-secondary">
+              <span
+                data-hero-item
+                className="font-body text-xs sm:text-sm font-semibold text-secondary"
+              >
                 Iloilo-based · Philippine-built · Built for real-world business
               </span>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-primary tracking-tight leading-[1.08] text-balance">
+              <h1
+                data-hero-item
+                className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-primary tracking-tight leading-[1.08] text-balance"
+              >
                 Technology That <span className="text-secondary">Works for Business.</span>
               </h1>
 
-              <p className="font-body text-lg text-text-secondary max-w-2xl leading-relaxed">
+              <p
+                data-hero-item
+                className="font-body text-lg text-text-secondary max-w-2xl leading-relaxed"
+              >
                 ZenLabs builds AI-powered systems, business automation, and digital ventures that
                 help organizations work smarter, grow faster, and create measurable impact across
                 the Philippines.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div data-hero-item className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#bulig-flagship"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap"
@@ -143,7 +235,10 @@ export function FlagshipPlatformSections() {
                 </Link>
               </div>
 
-              <div className="pt-4 border-t border-border flex flex-col gap-1">
+              <div
+                data-hero-item
+                className="pt-4 border-t border-border flex flex-col gap-1"
+              >
                 <span className="font-body text-xs font-semibold text-text-muted">
                   Institutional &amp; Industry Trust
                 </span>
@@ -155,8 +250,11 @@ export function FlagshipPlatformSections() {
             </div>
 
             {/* Right: Connected Business Ecosystem Matrix */}
-            <div className="lg:col-span-5">
-              <div className="rounded-xl bg-surface border border-border p-6 shadow-md flex flex-col gap-4">
+            <div data-hero-item className="lg:col-span-5">
+              <div
+                data-float
+                className="rounded-xl bg-surface border border-border p-6 shadow-md flex flex-col gap-4"
+              >
                 <div className="flex items-center justify-between pb-4 border-b border-border">
                   <span className="font-display text-sm font-bold text-primary">
                     Connected Enterprise Architecture
@@ -258,24 +356,37 @@ export function FlagshipPlatformSections() {
       <section className="w-full bg-surface-dim border-b border-border py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl flex flex-col gap-3">
-              <span className="font-body text-xs font-semibold text-secondary">
+            <div data-reveal-group className="max-w-2xl flex flex-col gap-3">
+              <span data-reveal-item className="font-body text-xs font-semibold text-secondary">
                 Venture Studio Framework
               </span>
-              <h2 className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12] text-balance">
+              <h2
+                data-reveal-item
+                className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12] text-balance"
+              >
                 From Business Problem to Working Technology.
               </h2>
-              <p className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed">
+              <p
+                data-reveal-item
+                className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed"
+              >
                 We bridge high-conviction strategic advisory, modern full-stack engineering, and
                 venture incubation under one institutional roof.
               </p>
             </div>
-            <span className="font-body text-sm font-semibold text-primary bg-surface border border-border px-4 py-2 rounded self-start lg:self-auto whitespace-nowrap">
+            <span
+              data-reveal
+              className="font-body text-sm font-semibold text-primary bg-surface border border-border px-4 py-2 rounded self-start lg:self-auto whitespace-nowrap"
+            >
               Stage-Gate Iterative Delivery
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div
+            data-reveal-group
+            data-reveal-stagger="0.12"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
+          >
             {[
               {
                 stage: 'Stage 01',
@@ -321,6 +432,7 @@ export function FlagshipPlatformSections() {
               return (
                 <article
                   key={card.stage}
+                  data-reveal-item
                   className="bg-surface border border-border rounded-lg p-7 flex flex-col justify-between gap-6 h-full"
                 >
                   <div className="flex flex-col gap-5">
@@ -363,17 +475,33 @@ export function FlagshipPlatformSections() {
       {/* 3. FLAGSHIP SOLUTION — BULIG.AI */}
       <section id="bulig-flagship" className="w-full bg-surface border-b border-border py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 flex flex-col gap-14">
-          <div className="flex flex-col items-center text-center max-w-3xl mx-auto gap-3">
-            <span className="font-body text-xs font-semibold tracking-wide text-secondary">
+          <div
+            data-reveal-group
+            data-reveal-stagger="0.07"
+            className="flex flex-col items-center text-center max-w-3xl mx-auto gap-3"
+          >
+            <span
+              data-reveal-item
+              className="font-body text-xs font-semibold tracking-wide text-secondary"
+            >
               Flagship Enterprise Product
             </span>
-            <h2 className="font-display text-4xl lg:text-5xl font-extrabold text-primary tracking-tight">
+            <h2
+              data-reveal-item
+              className="font-display text-4xl lg:text-5xl font-extrabold text-primary tracking-tight"
+            >
               Meet Bulig.ai.
             </h2>
-            <p className="font-display text-xl font-semibold text-secondary">
+            <p
+              data-reveal-item
+              className="font-display text-xl font-semibold text-secondary"
+            >
               Your AI-powered business engine for the modern MSME.
             </p>
-            <p className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed">
+            <p
+              data-reveal-item
+              className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed"
+            >
               Bulig.ai harmonizes enterprise resource planning, automated inventory reconciliation,
               predictive cash-flow forecasting, and natural-language AI assistance into one platform
               built for Philippine business realities.
@@ -384,7 +512,11 @@ export function FlagshipPlatformSections() {
           <BuligDashboard />
 
           {/* 6 Deep Capabilities */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+          <div
+            data-reveal-group
+            data-reveal-stagger="0.08"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4"
+          >
             {[
               {
                 title: 'Sales & Multi-Branch Inventory',
@@ -413,6 +545,7 @@ export function FlagshipPlatformSections() {
             ].map((cap, idx) => (
               <div
                 key={cap.title}
+                data-reveal-item
                 className="p-6 rounded-lg bg-surface-dim border border-border flex flex-col gap-3"
               >
                 <div
@@ -437,14 +570,20 @@ export function FlagshipPlatformSections() {
       {/* 4. DIGITAL TRANSFORMATION & PRACTICAL AI */}
       <section id="practical-ai" className="w-full bg-surface-dim border-b border-border py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 flex flex-col gap-14">
-          <div className="max-w-3xl flex flex-col gap-3">
-            <span className="font-body text-xs font-semibold text-secondary">
+          <div data-reveal-group className="max-w-3xl flex flex-col gap-3">
+            <span data-reveal-item className="font-body text-xs font-semibold text-secondary">
               Digital Transformation &amp; Practical AI
             </span>
-            <h2 className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12] text-balance">
+            <h2
+              data-reveal-item
+              className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12] text-balance"
+            >
               AI Is More Than a Tool. It&apos;s a Business Advantage.
             </h2>
-            <p className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed">
+            <p
+              data-reveal-item
+              className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed"
+            >
               We reject generic AI hype and superficial chatbots. We engineer measurable,
               deterministic intelligence directly into your core operations, accounting, and supply
               chains.
@@ -453,13 +592,21 @@ export function FlagshipPlatformSections() {
 
           {/* 5-Stage Methodology Stepper */}
           <div className="w-full p-6 lg:p-8 rounded-lg bg-surface border border-border flex flex-col gap-6">
-            <span className="font-body text-xs font-semibold text-text-muted">
+            <span
+              data-reveal
+              className="font-body text-xs font-semibold text-text-muted"
+            >
               Execution Lifecycle: 5-Stage Implementation Methodology
             </span>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div
+              data-reveal-group
+              data-reveal-stagger="0.07"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"
+            >
               {IMPLEMENTATION_STAGES.map((step) => (
                 <div
                   key={step.num}
+                  data-reveal-item
                   className="p-4 rounded bg-surface-dim border border-border flex flex-col gap-2"
                 >
                   <span className="font-mono text-xs font-bold text-secondary tabular-nums">
@@ -479,13 +626,18 @@ export function FlagshipPlatformSections() {
 
           {/* 8 Practical Enterprise AI Applications */}
           <div className="flex flex-col gap-6">
-            <h3 className="font-display text-2xl font-bold text-primary">
+            <h3 data-reveal className="font-display text-2xl font-bold text-primary">
               8 Practical Enterprise AI Capabilities ZenLabs Deploys
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div
+              data-reveal-group
+              data-reveal-stagger="0.05"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
+            >
               {ENTERPRISE_AI_APPLICATIONS.map((app, idx) => (
                 <div
                   key={app.title}
+                  data-reveal-item
                   className="p-5 rounded-lg bg-surface border border-border flex flex-col gap-2.5"
                 >
                   {getAiAppIcon(idx)}
@@ -504,14 +656,20 @@ export function FlagshipPlatformSections() {
       <section id="platform-ventures" className="w-full bg-surface border-b border-border py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl flex flex-col gap-3">
-              <span className="font-body text-xs font-semibold text-secondary">
+            <div data-reveal-group className="max-w-2xl flex flex-col gap-3">
+              <span data-reveal-item className="font-body text-xs font-semibold text-secondary">
                 Venture Studio Portfolio
               </span>
-              <h2 className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12] text-balance">
+              <h2
+                data-reveal-item
+                className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12] text-balance"
+              >
                 We Don&apos;t Just Build Software. We Build Ventures.
               </h2>
-              <p className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed">
+              <p
+                data-reveal-item
+                className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed"
+              >
                 Our venture studio model co-creates, validates, funds, and spins out high-growth
                 technology solutions addressing regional and national industry challenges.
               </p>
@@ -519,6 +677,7 @@ export function FlagshipPlatformSections() {
 
             {/* Interactive Filter Tabs */}
             <div
+              data-reveal
               role="group"
               aria-label="Filter Ventures by Stage"
               className="inline-flex items-center gap-1 p-1 bg-surface-container rounded-lg border border-border self-start lg:self-auto"
@@ -544,10 +703,14 @@ export function FlagshipPlatformSections() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <div
+            ref={ventureGridRef}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
+          >
             {filteredVentures.map((venture) => (
               <article
                 key={venture.id}
+                data-venture-card
                 className="p-7 rounded-lg bg-surface-dim border border-border flex flex-col justify-between gap-6 h-full"
               >
                 <div className="flex flex-col gap-4">
@@ -578,7 +741,10 @@ export function FlagshipPlatformSections() {
             ))}
 
             {/* Studio Invitation Card */}
-            <article className="p-7 rounded-lg bg-primary text-on-primary flex flex-col justify-between gap-6 h-full">
+            <article
+              data-venture-card
+              className="p-7 rounded-lg bg-primary text-on-primary flex flex-col justify-between gap-6 h-full"
+            >
               <div className="flex flex-col gap-3">
                 <span className="font-body text-xs font-semibold text-accent">
                   Co-Create With ZenLabs
@@ -606,18 +772,30 @@ export function FlagshipPlatformSections() {
       {/* 6. STRATEGIC PILLARS */}
       <section className="w-full bg-surface-dim border-b border-border py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12">
-          <div className="max-w-2xl flex flex-col gap-3">
-            <span className="font-body text-xs font-semibold text-secondary">Our Conviction</span>
-            <h2 className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12]">
+          <div data-reveal-group className="max-w-2xl flex flex-col gap-3">
+            <span data-reveal-item className="font-body text-xs font-semibold text-secondary">
+              Our Conviction
+            </span>
+            <h2
+              data-reveal-item
+              className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12]"
+            >
               Technology With Purpose.
             </h2>
-            <p className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed">
+            <p
+              data-reveal-item
+              className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed"
+            >
               We operate at the nexus of operational discipline, practical AI architecture, and
               deep regional commitment.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <div
+            data-reveal-group
+            data-reveal-stagger="0.1"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
+          >
             {[
               {
                 title: 'Business-First',
@@ -644,6 +822,7 @@ export function FlagshipPlatformSections() {
               return (
                 <article
                   key={pillar.title}
+                  data-reveal-item
                   className="p-7 rounded-lg bg-surface border border-border flex flex-col gap-4 h-full"
                 >
                   <div className="w-11 h-11 rounded bg-sky-light flex items-center justify-center text-primary">
@@ -665,10 +844,15 @@ export function FlagshipPlatformSections() {
         <div className="max-w-7xl mx-auto px-6 flex flex-col gap-16">
           {/* Quantitative Metrics Bar */}
           <div className="p-8 rounded-xl bg-surface-dim border border-border">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-center">
+            <div
+              data-reveal-group
+              data-reveal-stagger="0.08"
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-center"
+            >
               {IMPACT_METRICS.map((metric, idx) => (
                 <div
                   key={metric.label}
+                  data-reveal-item
                   className={`flex flex-col items-center gap-1 ${
                     idx === 4 ? 'col-span-2 md:col-span-1' : ''
                   }`}
@@ -690,19 +874,27 @@ export function FlagshipPlatformSections() {
 
           {/* Field Case Studies */}
           <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-2">
-              <span className="font-body text-xs font-semibold text-secondary">
+            <div data-reveal-group className="flex flex-col gap-2">
+              <span data-reveal-item className="font-body text-xs font-semibold text-secondary">
                 Empirical Evidence
               </span>
-              <h2 className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12]">
+              <h2
+                data-reveal-item
+                className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12]"
+              >
                 Validated Transformations in the Field
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            <div
+              data-reveal-group
+              data-reveal-stagger="0.1"
+              className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch"
+            >
               {FIELD_CASE_STUDIES.map((cs) => (
                 <article
                   key={cs.title}
+                  data-reveal-item
                   className="p-7 rounded-lg bg-surface-dim border border-border flex flex-col justify-between gap-6 h-full"
                 >
                   <div className="flex flex-col gap-4">
@@ -749,25 +941,39 @@ export function FlagshipPlatformSections() {
       {/* 8. ZENLABS ACADEMY */}
       <section id="academy" className="w-full bg-surface-dim border-b border-border py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 flex flex-col gap-6">
-            <span className="font-body text-xs font-semibold text-secondary">
+          <div data-reveal-group className="lg:col-span-6 flex flex-col gap-6">
+            <span
+              data-reveal-item
+              className="font-body text-xs font-semibold text-secondary"
+            >
               Human Capability Enablement
             </span>
-            <h2 className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12] text-balance">
+            <h2
+              data-reveal-item
+              className="font-display text-3xl lg:text-[40px] font-bold text-primary leading-[1.12] text-balance"
+            >
               Build AI Capability. Build the Future.
             </h2>
-            <p className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed">
+            <p
+              data-reveal-item
+              className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed"
+            >
               Technology succeeds only when teams are empowered to use it. ZenLabs Academy delivers
               executive masterclasses, prompt engineering clinics, and transformation bootcamps.
             </p>
 
-            <div className="flex flex-col gap-4">
+            <div
+              data-reveal-group
+              data-reveal-stagger="0.08"
+              className="flex flex-col gap-4"
+            >
               {ACADEMY_TRACKS.map((track, idx) => {
                 const Icons = [Award, Terminal, SlidersHorizontal];
                 const Icon = Icons[idx % Icons.length];
                 return (
                   <div
                     key={track.title}
+                    data-reveal-item
                     className="p-4 rounded-lg bg-surface border border-border flex items-start gap-4"
                   >
                     <Icon className="w-5 h-5 text-secondary mt-0.5 shrink-0" aria-hidden="true" />
@@ -784,7 +990,7 @@ export function FlagshipPlatformSections() {
               })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div data-reveal className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#contact-conversion"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap"
@@ -801,7 +1007,7 @@ export function FlagshipPlatformSections() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div data-reveal className="lg:col-span-6">
             <div className="rounded-xl bg-surface border border-border p-8 shadow-sm flex flex-col gap-6">
               <div className="flex items-center justify-between pb-4 border-b border-border gap-3">
                 <div className="flex items-center gap-2">
@@ -865,23 +1071,40 @@ export function FlagshipPlatformSections() {
       {/* 9. PARTNERS & ECOSYSTEM */}
       <section className="w-full bg-surface border-b border-border py-20">
         <div className="max-w-7xl mx-auto px-6 flex flex-col gap-10">
-          <div className="flex flex-col items-center text-center gap-2 max-w-2xl mx-auto">
-            <span className="font-body text-xs font-semibold text-secondary">
+          <div
+            data-reveal-group
+            className="flex flex-col items-center text-center gap-2 max-w-2xl mx-auto"
+          >
+            <span
+              data-reveal-item
+              className="font-body text-xs font-semibold text-secondary"
+            >
               Institutional Collaboration
             </span>
-            <h2 className="font-display text-2xl lg:text-3xl font-bold text-primary">
+            <h2
+              data-reveal-item
+              className="font-display text-2xl lg:text-3xl font-bold text-primary"
+            >
               Institutional &amp; Technology Ecosystem
             </h2>
-            <p className="font-body text-sm sm:text-base text-on-surface-variant">
+            <p
+              data-reveal-item
+              className="font-body text-sm sm:text-base text-on-surface-variant"
+            >
               Collaborating with national innovation agencies, academic research centers, and
               global cloud platforms.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div
+            data-reveal-group
+            data-reveal-stagger="0.06"
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"
+          >
             {ECOSYSTEM_PARTNERS.map((partner, idx) => (
               <div
                 key={partner.name}
+                data-reveal-item
                 className="p-5 rounded-lg bg-surface-dim border border-border flex flex-col items-center justify-center text-center gap-2 min-h-[116px]"
               >
                 {getPartnerIcon(idx)}
@@ -899,18 +1122,34 @@ export function FlagshipPlatformSections() {
       <section id="contact-conversion" className="w-full bg-surface-dim py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-6">
           <div className="rounded-xl bg-primary text-on-primary p-8 lg:p-14 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 flex flex-col gap-5">
-              <span className="font-body text-xs font-semibold text-accent">
+            <div
+              data-reveal-group
+              data-reveal-stagger="0.06"
+              className="lg:col-span-6 flex flex-col gap-5"
+            >
+              <span
+                data-reveal-item
+                className="font-body text-xs font-semibold text-accent"
+              >
                 Start the Engagement
               </span>
-              <h2 className="font-display text-3xl lg:text-5xl font-bold leading-tight text-on-primary text-balance">
+              <h2
+                data-reveal-item
+                className="font-display text-3xl lg:text-5xl font-bold leading-tight text-on-primary text-balance"
+              >
                 Have a Business Problem Worth Solving?
               </h2>
-              <p className="font-body text-base lg:text-lg text-sky-light leading-relaxed">
+              <p
+                data-reveal-item
+                className="font-body text-base lg:text-lg text-sky-light leading-relaxed"
+              >
                 Let&apos;s turn it into technology that works. Partner with ZenLabs to automate
                 operations, deploy custom enterprise AI systems, or co-create your next venture.
               </p>
-              <div className="pt-3 flex flex-col gap-3 text-sm text-sky-light">
+              <div
+                data-reveal-item
+                className="pt-3 flex flex-col gap-3 text-sm text-sky-light"
+              >
                 <div className="flex items-center gap-3">
                   <MapPin className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
                   <span>Iloilo City Headquarters · Western Visayas, Philippines</span>
@@ -934,6 +1173,6 @@ export function FlagshipPlatformSections() {
           </div>
         </div>
       </section>
-    </motion.div>
+    </div>
   );
 }
