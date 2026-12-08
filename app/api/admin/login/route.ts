@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createSession, purgeExpiredSessions, SESSION_COOKIE, verifyCredentials } from '@/lib/auth';
 import { asEmail, clientIp, jsonError, rateLimit, readJson } from '@/lib/api';
+import { recordAudit } from '@/lib/audit';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,13 +24,33 @@ export async function POST(req: NextRequest) {
 
   try {
     const user = await verifyCredentials(email, password);
-    if (!user) return jsonError(401, 'Invalid email or password.');
+
+    if (!user) {
+      await recordAudit({
+        action: 'admin.login.failed',
+        entity: 'app_user',
+        actorEmail: email,
+        ip,
+        userAgent: req.headers.get('user-agent'),
+        metadata: { reason: 'invalid_credentials' },
+      });
+      return jsonError(401, 'Invalid email or password.');
+    }
 
     await purgeExpiredSessions();
 
     const { token, expiresAt } = await createSession(user.id, {
       ip,
       userAgent: req.headers.get('user-agent')?.slice(0, 500) ?? null,
+    });
+
+    await recordAudit({
+      action: 'admin.login',
+      entity: 'admin_session',
+      actorId: user.id,
+      actorEmail: user.email,
+      ip,
+      userAgent: req.headers.get('user-agent'),
     });
 
     const res = NextResponse.json({ user });

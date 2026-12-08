@@ -10,6 +10,7 @@ import {
   rateLimit,
   readJson,
 } from '@/lib/api';
+import { recordAudit } from '@/lib/audit';
 
 export const dynamic = 'force-dynamic';
 
@@ -91,8 +92,19 @@ export async function POST(req: NextRequest) {
       ]
     );
 
+    const created = rows[0];
+
+    await recordAudit({
+      action: 'consultation.created',
+      entity: 'consultation',
+      entityId: created?.id ?? null,
+      ip,
+      userAgent: req.headers.get('user-agent'),
+      metadata: { variant, topic, source: source ?? 'website' },
+    });
+
     return NextResponse.json(
-      { ok: true, id: rows[0]?.id, createdAt: rows[0]?.created_at },
+      { ok: true, id: created?.id, createdAt: created?.created_at },
       { status: 201 }
     );
   } catch {

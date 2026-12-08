@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
-import { asOptionalString, currentUser, jsonError, readJson } from '@/lib/api';
+import { asOptionalString, clientIp, currentUser, jsonError, readJson } from '@/lib/api';
+import { recordAudit } from '@/lib/audit';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,6 +15,7 @@ interface RouteContext {
 interface UpdatedRow {
   id: string;
   status: string;
+  old_status: string | null;
   handled_at: string | null;
 }
 
@@ -36,17 +38,32 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
 
   try {
     const { rows } = await query<UpdatedRow>(
-      `UPDATE consultation
+      `WITH previous AS (
+         SELECT status::text AS old_status FROM consultation WHERE id = $3::uuid
+       )
+       UPDATE consultation c
           SET status = $1::consultation_status,
-              handled_at = CASE WHEN $1 = 'new' THEN NULL ELSE COALESCE(handled_at, now()) END,
-              handled_by = CASE WHEN $1 = 'new' THEN NULL ELSE COALESCE(handled_by, $2::uuid) END
-        WHERE id = $3::uuid
-        RETURNING id, status::text AS status, handled_at`,
+              handled_at = CASE WHEN $1 = 'new' THEN NULL ELSE COALESCE(c.handled_at, now()) END,
+              handled_by = CASE WHEN $1 = 'new' THEN NULL ELSE COALESCE(c.handled_by, $2::uuid) END
+         FROM previous p
+        WHERE c.id = $3::uuid
+        RETURNING c.id, c.status::text AS status, c.handled_at, p.old_status`,
       [status, user.id, id]
     );
 
     const row = rows[0];
     if (!row) return jsonError(404, 'Consultation not found');
+
+    await recordAudit({
+      action: 'consultation.status.changed',
+      entity: 'consultation',
+      entityId: row.id,
+      actorId: user.id,
+      actorEmail: user.email,
+      ip: clientIp(req),
+      userAgent: req.headers.get('user-agent'),
+      metadata: { from: row.old_status, to: row.status },
+    });
 
     return NextResponse.json({ id: row.id, status: row.status, handledAt: row.handled_at });
   } catch {
