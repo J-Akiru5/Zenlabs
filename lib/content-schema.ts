@@ -1,10 +1,18 @@
-// Single source of truth for the admin content editors.
+﻿// Single source of truth for the admin content editors.
 //
 // This module must stay dependency-free: it is imported by client components
 // (to render forms) and by server code (to build parameterised SQL). Only
 // identifiers from this registry may ever be interpolated into SQL.
 
-export type FieldType = 'text' | 'textarea' | 'number' | 'boolean' | 'select' | 'date';
+export type FieldType =
+  | 'text'
+  | 'textarea'
+  | 'number'
+  | 'boolean'
+  | 'select'
+  | 'date'
+  /** Same storage as text (a URL), but the admin renders an upload control. */
+  | 'media';
 
 export interface FieldDef {
   /** Database column name. */
@@ -55,8 +63,8 @@ export const CONTENT_ENTITIES: readonly EntityDef[] = [
       { name: 'detail', label: 'Detail', type: 'textarea', maxLength: 2000 },
       { name: 'metric', label: 'Metric', type: 'text', maxLength: 80, list: true },
       { name: 'cta_label', label: 'CTA label', type: 'text', maxLength: 80 },
-      { name: 'image_url', label: 'Image URL', type: 'text', maxLength: 500 },
-      { name: 'fallback_image', label: 'Fallback image', type: 'text', maxLength: 300 },
+      { name: 'image_url', label: 'Image URL', type: 'media', maxLength: 500 },
+      { name: 'fallback_image', label: 'Fallback image', type: 'media', maxLength: 300 },
       { name: 'icon', label: 'Icon key', type: 'text', maxLength: 40 },
       { name: 'sort_order', label: 'Sort order', type: 'number', list: true },
       { name: 'is_published', label: 'Published', type: 'boolean', list: true },
@@ -127,7 +135,7 @@ export const CONTENT_ENTITIES: readonly EntityDef[] = [
       { name: 'slug', label: 'Slug', type: 'text', required: true, maxLength: 80 },
       { name: 'name', label: 'Name', type: 'text', required: true, maxLength: 120, list: true },
       { name: 'subtitle', label: 'Subtitle', type: 'text', maxLength: 160, list: true },
-      { name: 'logo_url', label: 'Logo URL', type: 'text', maxLength: 500 },
+      { name: 'logo_url', label: 'Logo URL', type: 'media', maxLength: 500 },
       { name: 'sort_order', label: 'Sort order', type: 'number', list: true },
       { name: 'is_published', label: 'Published', type: 'boolean', list: true },
     ],
@@ -155,3 +163,4 @@ export function getEntity(key: string): EntityDef | undefined {
 export function writableColumns(entity: EntityDef): string[] {
   return entity.fields.map((field) => field.name);
 }
+

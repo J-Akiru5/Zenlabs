@@ -30,7 +30,8 @@ function coerceField(field: FieldDef, raw: unknown): { value?: unknown; error?: 
 
   switch (field.type) {
     case 'text':
-    case 'textarea': {
+    case 'textarea':
+    case 'media': {
       if (typeof raw !== 'string') return { error: `${field.label} must be text.` };
       const value = raw.trim();
       if (field.maxLength && value.length > field.maxLength) {

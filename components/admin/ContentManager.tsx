@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Plus, Save, Trash2, X } from 'lucide-react';
 import type { EntityDef, FieldDef } from '@/lib/content-schema';
+import { MediaInput } from './MediaInput';
 
 type Row = Record<string, unknown>;
 
@@ -195,14 +196,17 @@ export function ContentManager({ entity, initialRows }: ContentManagerProps) {
             {entity.fields.map((field) => {
               const id = `field-${field.name}`;
               const error = errors[field.name];
-              const wide = field.type === 'textarea';
+              const wide = field.type === 'textarea' || field.type === 'media';
 
               return (
                 <div
                   key={field.name}
                   className={`flex flex-col gap-1.5 ${wide ? 'md:col-span-2' : ''}`}
                 >
-                  <label htmlFor={id} className="font-body text-xs font-semibold text-primary">
+                  <label
+                    htmlFor={field.type === 'media' ? undefined : id}
+                    className="font-body text-xs font-semibold text-primary"
+                  >
                     {field.label}
                     {field.required && <span className="text-red-600"> *</span>}
                   </label>
@@ -245,6 +249,15 @@ export function ContentManager({ entity, initialRows }: ContentManagerProps) {
                         </option>
                       ))}
                     </select>
+                  ) : field.type === 'media' ? (
+                    <MediaInput
+                      fieldLabel={field.label}
+                      value={String(values[field.name] ?? '')}
+                      onChange={(next) =>
+                        setValues((current) => ({ ...current, [field.name]: next }))
+                      }
+                      error={error}
+                    />
                   ) : (
                     <input
                       id={id}
@@ -261,7 +274,9 @@ export function ContentManager({ entity, initialRows }: ContentManagerProps) {
                     />
                   )}
 
-                  {error && <span className="font-body text-xs text-red-600">{error}</span>}
+                  {error && field.type !== 'media' && (
+                    <span className="font-body text-xs text-red-600">{error}</span>
+                  )}
                 </div>
               );
             })}
