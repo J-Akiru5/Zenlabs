@@ -29,6 +29,7 @@ export function ConsultationForm({
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const topic = controlledTopic ?? internalTopic;
   const setTopic = (nextTopic: string) => {
@@ -36,7 +37,7 @@ export function ConsultationForm({
     onTopicChange?.(nextTopic);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -55,7 +56,41 @@ export function ConsultationForm({
       return;
     }
 
-    setSubmitted(true);
+    setSubmitting(true);
+
+    try {
+      const response = await fetch('/api/consultations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: trimmedEmail,
+          organization: organization.trim() || undefined,
+          topic: variant === 'corporate' ? topic : undefined,
+          focusTrack: variant === 'platform' ? focusTrack : undefined,
+          message: message.trim() || undefined,
+          variant,
+          source: 'website',
+        }),
+      });
+
+      const payload = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        const details = payload?.details as Record<string, string> | undefined;
+        const firstDetail = details ? Object.values(details)[0] : undefined;
+        setError(
+          firstDetail ?? payload?.error ?? 'Something went wrong. Please email zeno@zenlabs.me.'
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError('Could not reach the server. Check your connection and try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -229,11 +264,12 @@ export function ConsultationForm({
         <div className={`flex flex-wrap items-center gap-3 ${variant === 'platform' ? 'w-full' : ''}`}>
           <button
             type="submit"
+            disabled={submitting}
             className={`${
               variant === 'platform' ? 'flex-1 justify-center' : ''
-            } inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap`}
+            } inline-flex items-center gap-2 bg-primary hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed text-on-primary px-6 py-3 rounded font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap`}
           >
-            <span>Start a Conversation</span>
+            <span>{submitting ? 'Sending…' : 'Start a Conversation'}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
 

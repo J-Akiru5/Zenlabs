@@ -1,0 +1,91 @@
+# Zenlabs backend
+
+Next.js App Router route handlers talking to the local Postgres instance through
+`node-postgres`. No ORM; SQL lives next to the route that owns it.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `lib/db.ts` | Connection pool and `query()` helper |
+| `lib/auth.ts` | Password verification, sessions, cookie token hashing |
+| `lib/api.ts` | JSON errors, rate limiting, input coercion, auth lookup |
+| `app/api/**/route.ts` | HTTP endpoints |
+
+## Environment
+
+`DATABASE_URL` must be set (see `.env.local`):
+
+```
+DATABASE_URL="postgresql://zenlabs:zenlabs_dev_pw@localhost:5432/zenlabs"
+```
+
+`pg` is listed in `serverExternalPackages` in `next.config.ts` because its dynamic
+requires cannot be bundled.
+
+## Endpoints
+
+| Method | Path | Auth | Purpose |
+| --- | --- | --- | --- |
+| GET | `/api/health` | public | Liveness + database check |
+| GET | `/api/ventures` | public | Published ventures; `?kind=venture\|platform` |
+| GET | `/api/insights` | public | Published insights, newest first |
+| POST | `/api/consultations` | public | Submit the consultation form |
+| GET | `/api/consultations` | admin | Lead queue; `?status=&limit=&offset=` |
+| POST | `/api/admin/login` | public | Email + password → session cookie |
+| POST | `/api/admin/logout` | admin | Destroy the session |
+| GET | `/api/admin/me` | admin | Current user |
+| PATCH | `/api/admin/consultations/:id` | admin | Set `status` (`new`, `contacted`, `qualified`, `archived`) |
+
+### POST /api/consultations
+
+```json
+{
+  "name": "Maria Santos",
+  "email": "maria@example.ph",
+  "organization": "Panay Retail Group",
+  "topic": "automation",
+  "message": "Need help with multi-branch inventory reconciliation.",
+  "variant": "corporate"
+}
+```
+
+`201` returns `{ ok, id, createdAt }`. Validation failures return `422` with a
+per-field `details` object, which the form renders inline. `message` is required
+for `variant: "corporate"` and optional for `"platform"`.
+
+Guards: a hidden `website` field acts as a honeypot (silently accepted), and the
+endpoint is rate limited to 5 submissions per IP per 10 minutes in-process.
+
+## Auth model
+
+- Passwords are bcrypt hashes created by `pgcrypto`; login verifies with
+  `password_hash = crypt($2, password_hash)`, so the plaintext never leaves Postgres
+  and no password library is needed in Node.
+- A successful login issues a 32-byte random token. Only its SHA-256 hash is stored
+  in `admin_session`; the raw token lives in an `httpOnly`, `sameSite=lax` cookie
+  named `zenlabs_session`, valid for 7 days.
+- `secure` is enabled automatically when `NODE_ENV=production`.
+- Expired sessions are purged on login and ignored on every lookup.
+
+Admin account for development: `admin@zenlabs.me` / `password123`, role `owner`.
+
+## Database
+
+```powershell
+# schema (001 is applied by db/init on first boot; 002 is the app schema)
+psql -h 127.0.0.1 -U zenlabs -d zenlabs -v ON_ERROR_STOP=1 -f db/migrations/002_zenlabs.sql
+
+# content seed mirrored from lib/zenlabs-data.ts
+psql -h 127.0.0.1 -U zenlabs -d zenlabs -v ON_ERROR_STOP=1 -f db/seed/001_content.sql
+```
+
+Both files are re-runnable: the migration uses `IF NOT EXISTS`, the seed uses
+`ON CONFLICT DO NOTHING`, so local edits are never overwritten.
+
+## Not done yet
+
+The marketing pages still import their content from `lib/zenlabs-data.ts`. The API
+serves the same rows from Postgres, so switching a section over is a component
+change, not a data change. `hub` and `site_setting` exist for the Bulig dashboard
+and global settings but are not yet seeded or exposed.
