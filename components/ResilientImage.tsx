@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Cpu, Layers, Sprout, Stethoscope, HardHat } from 'lucide-react';
+import { Cpu, Layers, Stethoscope, HardHat } from 'lucide-react';
 
-type FallbackIcon = 'ecosystem' | 'logo' | 'zenterra' | 'buildwise' | 'zencare' | 'edtech';
+type FallbackIcon = 'ecosystem' | 'logo' | 'buildwise' | 'zencare' | 'edtech';
 
 interface ResilientImageProps {
   src: string;
@@ -23,8 +23,6 @@ interface ResilientImageProps {
 
 function getFallbackIcon(type: FallbackIcon = 'ecosystem') {
   switch (type) {
-    case 'zenterra':
-      return <Sprout className="w-7 h-7 text-secondary" aria-hidden="true" />;
     case 'buildwise':
       return <HardHat className="w-7 h-7 text-secondary" aria-hidden="true" />;
     case 'zencare':

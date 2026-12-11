@@ -42,7 +42,7 @@ VALUES
     'Agri-Supply & Construction',
     'Venture Case · Western Visayas',
     'Turning Field Telemetry & OCR Into Margin Protection for Cooperatives and Contractors',
-    'Real-world results from Zenterra crop intake routing and Buildwise AI delivery receipt verification in intermittent-connectivity environments.',
+    'Real-world results from predictive crop intake routing and Buildwise AI delivery receipt verification in intermittent-connectivity environments.',
     '+22% Farmer Margins · 12% Site Savings', 'ai', 30, '2026-11-08'
   )
 ON CONFLICT (slug) DO NOTHING;
@@ -54,7 +54,7 @@ VALUES
     'Agriculture & Supply Chain',
     'Regional Agri-Commodity Cooperative',
     'Severe farmgate price volatility and uncoordinated freight logistics caused 24% harvest spoilage during monsoons.',
-    'Zenterra predictive commodity intake engine paired with SMS pre-booking dispatch routing for local farmers.',
+    'A predictive commodity intake engine paired with SMS pre-booking dispatch routing for local farmers.',
     '+22% Farmer Margins', 20
   ),
   (

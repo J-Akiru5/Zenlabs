@@ -218,7 +218,7 @@ export const CORPORATE_INSIGHTS = [
     readTime: 'Venture Case Â· Western Visayas',
     title: 'Turning Field Telemetry & OCR Into Margin Protection for Cooperatives and Contractors',
     summary:
-      'Real-world results from Zenterra crop intake routing and Buildwise AI delivery receipt verification in intermittent-connectivity environments.',
+      'Real-world results from predictive crop intake routing and Buildwise AI delivery receipt verification in intermittent-connectivity environments.',
     outcome: '+22% Farmer Margins Â· 12% Site Savings',
     topic: 'ai',
   },
@@ -335,7 +335,7 @@ export const FIELD_CASE_STUDIES = [
     challenge:
       'Severe farmgate price volatility and uncoordinated freight logistics caused 24% harvest spoilage during monsoons.',
     solution:
-      'Zenterra predictive commodity intake engine paired with SMS pre-booking dispatch routing for local farmers.',
+      'A predictive commodity intake engine paired with SMS pre-booking dispatch routing for local farmers.',
     outcome: '+22% Farmer Margins',
   },
   {

@@ -14,9 +14,13 @@ function getPool(): Pool {
 
   pool = new Pool({
     connectionString,
-    max: 10,
-    idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 5_000,
+    // Supabase's pooler caps total clients (15 in session mode). Serverless
+    // instances multiply, so keep this small: 10 per instance exhausted the
+    // pooler with only two warm functions.
+    max: 3,
+    idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 10_000,
+    allowExitOnIdle: true,
   });
 
   return pool;
