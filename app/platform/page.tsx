@@ -12,9 +12,9 @@ import {
 import { getContactSettings } from '@/lib/settings-store';
 import { DEFAULT_OG_IMAGE, breadcrumbJsonLd } from '@/lib/seo';
 
-const PLATFORM_TITLE = 'Bulig.ai ERP, AI Copilot & Digital Platform';
+const PLATFORM_TITLE = 'Digital Platform, Enterprise AI & Automation';
 const PLATFORM_DESCRIPTION =
-  'Explore Bulig.ai cloud ERP and AI copilot, the ZenLabs venture portfolio, enterprise AI capabilities, and ZenLabs Academy training programmes.';
+  'ZenLabs digital platform: enterprise AI applications, automation, the venture portfolio, and Academy training for Philippine organisations.';
 
 export const metadata: Metadata = {
   title: PLATFORM_TITLE,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     url: '/platform',
     title: `${PLATFORM_TITLE} | ZenLabs`,
     description: PLATFORM_DESCRIPTION,
-    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'Bulig.ai and the ZenLabs platform' }],
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'The ZenLabs digital platform' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -77,4 +77,5 @@ export default async function PlatformPage() {
     </div>
   );
 }
+
 

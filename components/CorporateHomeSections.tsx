@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
@@ -561,7 +561,7 @@ export function CorporateHomeSections({
                 >
                   <div className="flex items-center justify-between w-full">
                     <span className="font-display text-lg font-bold text-secondary tabular-nums">
-                      {stage.num} — {stage.name}
+                      {stage.num} â€” {stage.name}
                     </span>
                     {getStageIcon(stage.num)}
                   </div>
@@ -623,7 +623,7 @@ export function CorporateHomeSections({
               data-reveal
               className="inline-flex items-center gap-2 bg-surface-dim hover:bg-surface-container border border-border text-primary px-5 py-2.5 rounded font-body text-sm font-semibold transition-colors duration-150 self-start lg:self-auto whitespace-nowrap"
             >
-              <span>Explore Flagship Bulig.ai &amp; All 5 Ventures</span>
+              <span>Explore the Digital Platform &amp; All Ventures</span>
               <ArrowRight className="w-4 h-4 text-secondary" aria-hidden="true" />
             </Link>
           </div>
@@ -648,7 +648,7 @@ export function CorporateHomeSections({
                       <ResilientImage
                         src={imageSrc}
                         fallbackSrc={venture.fallbackImage}
-                        alt={`${venture.name} — ${venture.description}`}
+                        alt={`${venture.name} â€” ${venture.description}`}
                         fill
                         fallbackIcon={venture.fallbackIcon}
                         fallbackLabel={venture.name}
@@ -820,7 +820,7 @@ export function CorporateHomeSections({
               href="/platform#impact-metrics"
               className="inline-flex items-center gap-2 font-body text-sm font-semibold text-secondary hover:text-primary transition-colors duration-150 self-start lg:self-auto whitespace-nowrap"
             >
-              <span>View Full Impact Telemetry &amp; Bulig.ai</span>
+              <span>View Full Impact &amp; Platform</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
@@ -839,7 +839,7 @@ export function CorporateHomeSections({
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-wrap items-center gap-2 font-body text-xs text-text-muted">
                     <span className="font-semibold text-secondary">{insight.category}</span>
-                    <span aria-hidden="true">·</span>
+                    <span aria-hidden="true">Â·</span>
                     <span>{insight.readTime}</span>
                   </div>
                   <h3 className="font-display text-xl font-bold text-primary leading-snug">
@@ -949,3 +949,4 @@ export function CorporateHomeSections({
     </div>
   );
 }
+

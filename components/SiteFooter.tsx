@@ -32,8 +32,8 @@ export function SiteFooter() {
             <h3 className="font-display text-sm font-bold text-primary mb-3">Solutions</h3>
             <ul className="flex flex-col gap-2 text-sm text-on-surface-variant">
               <li>
-                <Link href="/platform#bulig-flagship" className="hover:text-secondary transition-colors">
-                  Bulig.ai ERP
+                <Link href="/platform" className="hover:text-secondary transition-colors">
+                  Digital Platform
                 </Link>
               </li>
               <li>

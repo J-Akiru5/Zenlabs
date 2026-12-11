@@ -203,16 +203,7 @@ export const CORPORATE_VENTURES: VentureCardItem[] = [
   },
 ];
 
-export const CORPORATE_INSIGHTS = [
-  {
-    category: 'Retail & Multi-Branch Operations',
-    readTime: 'Field Note Â· Iloilo & Roxas',
-    title: 'Cutting Weekly Inventory Reconciliation Time by 85% Across 8 Panay Branches',
-    summary:
-      'How transitioning from fragmented spreadsheets to edge-synced ERP ledgers with Bulig.ai eliminated 18 hours of weekly managerial reconciliation overhead.',
-    outcome: '85% Variance Reduction',
-    topic: 'automation',
-  },
+export const CORPORATE_INSIGHTS = [
   {
     category: 'Practical AI Adoption',
     readTime: 'Executive Brief Â· Visayas MSMEs',
@@ -233,20 +224,7 @@ export const CORPORATE_INSIGHTS = [
   },
 ];
 
-export const PLATFORM_VENTURES: VentureCardItem[] = [
-  {
-    id: 'bulig',
-    category: 'Enterprise ERP & AI',
-    name: 'Bulig.ai',
-    stage: 'Commercial',
-    description:
-      'Unified cloud ERP, inventory velocity engine, and contextual AI copilot tailored for Philippine MSMEs, multi-branch retailers, and distribution firms.',
-    detailedDescription:
-      'Unified cloud ERP, inventory velocity engine, and contextual AI copilot tailored for Philippine MSMEs, multi-branch retailers, and distribution firms.',
-    metric: 'â‚±120M+ Processed',
-    ctaLabel: 'View Product Deep Dive',
-    fallbackIcon: 'ecosystem',
-  },
+export const PLATFORM_VENTURES: VentureCardItem[] = [
   ...CORPORATE_VENTURES,
   {
     id: 'madbox',
@@ -262,156 +240,6 @@ export const PLATFORM_VENTURES: VentureCardItem[] = [
     fallbackIcon: 'ecosystem',
   },
 ];
-
-export interface HubTelemetry {
-  id: 'iloilo' | 'bacolod' | 'manila';
-  name: string;
-  regionLabel: string;
-  syncStatus: string;
-  revenueMtd: string;
-  revenueDelta: string;
-  revenueSub: string;
-  inventoryIndex: string;
-  inventorySub: string;
-  taxStatus: string;
-  taxQuarter: string;
-  workflowsCount: string;
-  hoursSaved: string;
-  recommendation: string;
-  weeklyBars: { label: string; pct: number; amount: string; highlight?: boolean }[];
-  monthlyBars: { label: string; pct: number; amount: string; highlight?: boolean }[];
-  weeklyOrders: string;
-  accuracyIndex: string;
-  copilotPrompt: string;
-  copilotAnswer: string;
-  automatedAction: string;
-}
-
-export const BULIG_HUB_DATA: Record<HubTelemetry['id'], HubTelemetry> = {
-  iloilo: {
-    id: 'iloilo',
-    name: 'Iloilo Central Hub',
-    regionLabel: 'Western Visayas Flagship',
-    syncStatus: 'Bacolod Depot: Online Â· Metro Manila Hub: Synced',
-    revenueMtd: 'â‚±1,842,500',
-    revenueDelta: '+14.2%',
-    revenueSub: 'Across 3 regional branches',
-    inventoryIndex: '98.4%',
-    inventorySub: 'Zero deadstock detected',
-    taxStatus: 'Compliant',
-    taxQuarter: 'Q3 Reconciled',
-    workflowsCount: '42 Live',
-    hoursSaved: '320 hrs saved this month',
-    recommendation:
-      'Reorder Visayas SKU-402 in 4 days. Predicted demand spike of +38% based on historical seasonal procurement.',
-    weeklyBars: [
-      { label: 'Mon', pct: 45, amount: 'â‚±210k' },
-      { label: 'Tue', pct: 60, amount: 'â‚±265k' },
-      { label: 'Wed', pct: 52, amount: 'â‚±238k' },
-      { label: 'Thu', pct: 78, amount: 'â‚±342k' },
-      { label: 'Fri', pct: 92, amount: 'â‚±418k', highlight: true },
-      { label: 'Sat', pct: 84, amount: 'â‚±380k', highlight: true },
-      { label: 'Sun', pct: 68, amount: 'â‚±295k' },
-    ],
-    monthlyBars: [
-      { label: 'Jun', pct: 58, amount: 'â‚±1.32M' },
-      { label: 'Jul', pct: 64, amount: 'â‚±1.41M' },
-      { label: 'Aug', pct: 71, amount: 'â‚±1.55M' },
-      { label: 'Sep', pct: 69, amount: 'â‚±1.51M' },
-      { label: 'Oct', pct: 83, amount: 'â‚±1.72M', highlight: true },
-      { label: 'Nov', pct: 91, amount: 'â‚±1.84M', highlight: true },
-      { label: 'Dec', pct: 96, amount: 'â‚±1.98M' },
-    ],
-    weeklyOrders: '3,412 orders',
-    accuracyIndex: '99.98% Accuracy Index',
-    copilotPrompt: 'Summarize gross margins across Iloilo and Bacolod for Q3.',
-    copilotAnswer:
-      'Gross margin consolidated at 34.8%. Iloilo Central yielded 38.2% (+3.1% YoY) while Bacolod was impacted by â‚±42,000 in bulk logistics freight. Re-route suggestion prepared.',
-    automatedAction: 'Automated PO Generated',
-  },
-  bacolod: {
-    id: 'bacolod',
-    name: 'Bacolod Depot',
-    regionLabel: 'Negros Occidental Distribution',
-    syncStatus: 'Iloilo Hub: Online Â· Metro Manila Hub: Synced',
-    revenueMtd: 'â‚±1,294,800',
-    revenueDelta: '+11.6%',
-    revenueSub: 'Across 2 Negros cold-chain hubs',
-    inventoryIndex: '96.9%',
-    inventorySub: '2 SKUs scheduled for rebalance',
-    taxStatus: 'Compliant',
-    taxQuarter: '2550M Queued',
-    workflowsCount: '29 Live',
-    hoursSaved: '215 hrs saved this month',
-    recommendation:
-      'Consolidate RORO freight shipments on Tuesday and Friday mornings to cut inter-island transfer cost by â‚±18,400/mo.',
-    weeklyBars: [
-      { label: 'Mon', pct: 50, amount: 'â‚±164k' },
-      { label: 'Tue', pct: 74, amount: 'â‚±228k', highlight: true },
-      { label: 'Wed', pct: 58, amount: 'â‚±185k' },
-      { label: 'Thu', pct: 66, amount: 'â‚±204k' },
-      { label: 'Fri', pct: 88, amount: 'â‚±276k', highlight: true },
-      { label: 'Sat', pct: 79, amount: 'â‚±244k' },
-      { label: 'Sun', pct: 46, amount: 'â‚±148k' },
-    ],
-    monthlyBars: [
-      { label: 'Jun', pct: 48, amount: 'â‚±0.94M' },
-      { label: 'Jul', pct: 55, amount: 'â‚±1.02M' },
-      { label: 'Aug', pct: 63, amount: 'â‚±1.11M' },
-      { label: 'Sep', pct: 72, amount: 'â‚±1.18M' },
-      { label: 'Oct', pct: 80, amount: 'â‚±1.24M', highlight: true },
-      { label: 'Nov', pct: 86, amount: 'â‚±1.29M', highlight: true },
-      { label: 'Dec', pct: 90, amount: 'â‚±1.38M' },
-    ],
-    weeklyOrders: '2,186 orders',
-    accuracyIndex: '99.94% Accuracy Index',
-    copilotPrompt: 'Which supplier lines drove freight overhead in Bacolod?',
-    copilotAnswer:
-      'Three dry-goods suppliers accounted for 68% of LCL shipping surcharges. Batching POs through Iloilo Central cuts landed cost by 4.4% this quarter.',
-    automatedAction: 'Freight Consolidation Queued',
-  },
-  manila: {
-    id: 'manila',
-    name: 'Metro Manila Hub',
-    regionLabel: 'Luzon Fulfillment Center',
-    syncStatus: 'Iloilo Hub: Online Â· Bacolod Depot: Synced',
-    revenueMtd: 'â‚±2,615,400',
-    revenueDelta: '+18.9%',
-    revenueSub: 'Across 4 NCR fulfillment desks',
-    inventoryIndex: '99.1%',
-    inventorySub: 'Fast-moving SKUs above buffer',
-    taxStatus: 'Compliant',
-    taxQuarter: 'CAS Synced',
-    workflowsCount: '54 Live',
-    hoursSaved: '410 hrs saved this month',
-    recommendation:
-      'Shift 15% of safety stock for NCR SKU-118 from Pasig depot to Quezon City counter ahead of weekend promo volume.',
-    weeklyBars: [
-      { label: 'Mon', pct: 62, amount: 'â‚±345k' },
-      { label: 'Tue', pct: 68, amount: 'â‚±372k' },
-      { label: 'Wed', pct: 75, amount: 'â‚±408k' },
-      { label: 'Thu', pct: 82, amount: 'â‚±448k' },
-      { label: 'Fri', pct: 95, amount: 'â‚±512k', highlight: true },
-      { label: 'Sat', pct: 91, amount: 'â‚±490k', highlight: true },
-      { label: 'Sun', pct: 72, amount: 'â‚±392k' },
-    ],
-    monthlyBars: [
-      { label: 'Jun', pct: 62, amount: 'â‚±1.88M' },
-      { label: 'Jul', pct: 68, amount: 'â‚±2.01M' },
-      { label: 'Aug', pct: 74, amount: 'â‚±2.14M' },
-      { label: 'Sep', pct: 79, amount: 'â‚±2.26M' },
-      { label: 'Oct', pct: 88, amount: 'â‚±2.44M', highlight: true },
-      { label: 'Nov', pct: 94, amount: 'â‚±2.61M', highlight: true },
-      { label: 'Dec', pct: 98, amount: 'â‚±2.82M' },
-    ],
-    weeklyOrders: '4,890 orders',
-    accuracyIndex: '99.99% Accuracy Index',
-    copilotPrompt: 'How is BIR 2550M withholding reconciliation trending for NCR?',
-    copilotAnswer:
-      'All 482 VAT sales invoices and 64 supplier Form 2307 certificates are matched for November. Net VAT payable summary is ready for eFPS submission.',
-    automatedAction: 'BIR 2550M Draft Verified',
-  },
-};
 
 export const IMPLEMENTATION_STAGES = [
   {
@@ -500,16 +328,7 @@ export const IMPACT_METRICS = [
   { value: '99.9%', label: 'System Uptime' },
 ];
 
-export const FIELD_CASE_STUDIES = [
-  {
-    sector: 'Retail & Food Chain',
-    title: 'Multi-Branch Panay Retail Group',
-    challenge:
-      '18 manual managerial hours lost each week reconciling inventory variances across 8 branches in Iloilo and Roxas City.',
-    solution:
-      'Bulig.ai automated stock ledger with edge-based offline sync and predictive branch transfer warnings.',
-    outcome: '85% Variance Reduction',
-  },
+export const FIELD_CASE_STUDIES = [
   {
     sector: 'Agriculture & Supply Chain',
     title: 'Regional Agri-Commodity Cooperative',

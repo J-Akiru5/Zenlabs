@@ -118,7 +118,7 @@ CREATE TABLE IF NOT EXISTS impact_metric (
 
 CREATE UNIQUE INDEX IF NOT EXISTS impact_metric_label_uniq ON impact_metric (label);
 
--- Bulig.ai hub telemetry. Kept in jsonb so the dashboard payload can evolve
+-- Hub telemetry. Kept in jsonb so the payload can evolve
 -- without a migration per field.
 CREATE TABLE IF NOT EXISTS hub (
   id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),

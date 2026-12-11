@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -15,7 +15,6 @@ export function SiteHeader() {
   const navLinks = isPlatform
     ? [
         { label: 'Corporate Home', href: '/' },
-        { label: 'Bulig.ai', href: '#bulig-flagship' },
         { label: 'Practical AI', href: '#practical-ai' },
         { label: 'Venture Studio', href: '#platform-ventures' },
         { label: 'Impact', href: '#impact-metrics' },
@@ -68,7 +67,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* Zone 3: Bulig.ai Platform Button + Primary CTA + Mobile Toggle */}
+        {/* Zone 3: Platform Button + Primary CTA + Mobile Toggle */}
         <div className="flex items-center gap-2.5 shrink-0">
           {!isPlatform ? (
             <Link
@@ -76,7 +75,7 @@ export function SiteHeader() {
               className="hidden sm:inline-flex items-center gap-1.5 border border-outline bg-surface hover:bg-surface-dim text-primary px-3.5 py-2.5 rounded font-body text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             >
               <Layers className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
-              <span>Bulig.ai Platform</span>
+              <span>Digital Platform</span>
             </Link>
           ) : (
             <Link
@@ -128,7 +127,7 @@ export function SiteHeader() {
                 className="inline-flex items-center justify-center gap-2 border border-outline bg-surface hover:bg-surface-dim text-primary px-5 py-3 rounded font-body text-sm font-semibold whitespace-nowrap"
               >
                 <Layers className="w-4 h-4 text-secondary" aria-hidden="true" />
-                <span>{isPlatform ? 'Corporate Website' : 'Bulig.ai Platform'}</span>
+                <span>{isPlatform ? 'Corporate Website' : 'Digital Platform'}</span>
               </Link>
               <a
                 href={primaryCtaHref}
@@ -145,3 +144,4 @@ export function SiteHeader() {
     </header>
   );
 }
+

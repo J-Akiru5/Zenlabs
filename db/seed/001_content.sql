@@ -6,12 +6,6 @@ BEGIN;
 INSERT INTO venture (slug, name, kind, category, stage, summary, detail, metric, cta_label, image_url, fallback_image, icon, sort_order)
 VALUES
   (
-    'bulig', 'Bulig.ai', 'platform', 'Enterprise ERP & AI', 'Commercial',
-    'Unified cloud ERP, inventory velocity engine, and contextual AI copilot tailored for Philippine MSMEs, multi-branch retailers, and distribution firms.',
-    'Unified cloud ERP, inventory velocity engine, and contextual AI copilot tailored for Philippine MSMEs, multi-branch retailers, and distribution firms.',
-    '₱120M+ Processed', 'View Product Deep Dive', NULL, NULL, 'ecosystem', 10
-  ),
-  (
     'buildwise', 'BUILDWISE AI', 'venture', 'Construction Intelligence', 'Beta',
     'Technology-enabled construction management.',
     'Intelligent project costing, Bill of Quantities (BOQ) parsing, contractor resource tracking, and real-time site expenditure telemetry for general contractors.',
@@ -34,14 +28,6 @@ ON CONFLICT (slug) DO NOTHING;
 INSERT INTO insight (slug, category, read_time, title, summary, outcome, topic, sort_order, published_at)
 VALUES
   (
-    'panay-inventory-reconciliation',
-    'Retail & Multi-Branch Operations',
-    'Field Note · Iloilo & Roxas',
-    'Cutting Weekly Inventory Reconciliation Time by 85% Across 8 Panay Branches',
-    'How transitioning from fragmented spreadsheets to edge-synced ERP ledgers with Bulig.ai eliminated 18 hours of weekly managerial reconciliation overhead.',
-    '85% Variance Reduction', 'automation', 10, '2026-09-12'
-  ),
-  (
     'people-centered-ai-adoption',
     'Practical AI Adoption',
     'Executive Brief · Visayas MSMEs',
@@ -61,14 +47,6 @@ ON CONFLICT (slug) DO NOTHING;
 
 INSERT INTO case_study (slug, sector, title, challenge, solution, outcome, sort_order)
 VALUES
-  (
-    'panay-retail-group',
-    'Retail & Food Chain',
-    'Multi-Branch Panay Retail Group',
-    '18 manual managerial hours lost each week reconciling inventory variances across 8 branches in Iloilo and Roxas City.',
-    'Bulig.ai automated stock ledger with edge-based offline sync and predictive branch transfer warnings.',
-    '85% Variance Reduction', 10
-  ),
   (
     'agri-commodity-cooperative',
     'Agriculture & Supply Chain',

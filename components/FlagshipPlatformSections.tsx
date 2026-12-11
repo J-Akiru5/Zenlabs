@@ -41,7 +41,6 @@ import {
   Workflow,
   Clock,
 } from 'lucide-react';
-import { BuligDashboard } from '@/components/BuligDashboard';
 import { ConsultationForm } from '@/components/ConsultationForm';
 import { gsap, ScrollTrigger, useGSAP } from '@/components/anim/gsap';
 import {
@@ -236,10 +235,10 @@ export function FlagshipPlatformSections({
 
               <div data-hero-item className="flex flex-wrap items-center gap-4 pt-2">
                 <a
-                  href="#bulig-flagship"
+                  href="#platform-ventures"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap"
                 >
-                  <span>Explore Bulig.ai</span>
+                  <span>Explore the Platform</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
@@ -295,7 +294,7 @@ export function FlagshipPlatformSections({
                       </div>
                       <div className="flex flex-col">
                         <span className="font-display text-sm font-bold text-primary">
-                          Bulig.ai Copilot &amp; ERP
+                          AI Copilot &amp; ERP
                         </span>
                         <span className="font-body text-xs text-on-surface-variant">
                           Core Operations Engine
@@ -495,100 +494,6 @@ export function FlagshipPlatformSections({
         </div>
       </section>
 
-      {/* 3. FLAGSHIP SOLUTION â€” BULIG.AI */}
-      <section id="bulig-flagship" className="w-full bg-surface border-b border-border py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col gap-14">
-          <div
-            data-reveal-group
-            data-reveal-stagger="0.07"
-            className="flex flex-col items-center text-center max-w-3xl mx-auto gap-3"
-          >
-            <span
-              data-reveal-item
-              className="font-body text-xs font-semibold tracking-wide text-secondary"
-            >
-              Flagship Enterprise Product
-            </span>
-            <h2
-              data-reveal-item
-              className="font-display text-4xl lg:text-5xl font-extrabold text-primary tracking-tight"
-            >
-              Meet Bulig.ai.
-            </h2>
-            <p
-              data-reveal-item
-              className="font-display text-xl font-semibold text-secondary"
-            >
-              Your AI-powered business engine for the modern MSME.
-            </p>
-            <p
-              data-reveal-item
-              className="font-body text-base lg:text-lg text-on-surface-variant leading-relaxed"
-            >
-              Bulig.ai harmonizes enterprise resource planning, automated inventory reconciliation,
-              predictive cash-flow forecasting, and natural-language AI assistance into one platform
-              built for Philippine business realities.
-            </p>
-          </div>
-
-          {/* Interactive Bulig.ai Dashboard */}
-          <BuligDashboard />
-
-          {/* 6 Deep Capabilities */}
-          <div
-            data-reveal-group
-            data-reveal-stagger="0.08"
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4"
-          >
-            {[
-              {
-                title: 'Sales & Multi-Branch Inventory',
-                desc: 'Real-time synchronization between physical counters, warehouses, and e-commerce depots. Prevent overselling and deadstock across islands.',
-              },
-              {
-                title: 'Philippine BIR-Ready Accounting',
-                desc: 'Built-in support for Philippine tax formats, 2550M/Q generation, CAS compliance, official receipt tracking, and withholding schedules.',
-              },
-              {
-                title: 'Executive Business Intelligence',
-                desc: 'Clear telemetry designed for business owners. Monitor gross margin trends, branch profitability, and cash conversion cycles at a glance.',
-              },
-              {
-                title: 'Contextual AI Business Copilot',
-                desc: 'Ask operational questions in English, Hiligaynon, or Tagalog. Extract instant answers on suppliers, sales variances, and cost leakages.',
-              },
-              {
-                title: 'Zero-Code Workflow Automation',
-                desc: 'Trigger automated alerts on Telegram, Viber, or SMS when stock drops, purchase orders get approved, or daily reconciliation completes.',
-              },
-              {
-                title: 'Modular Custom Business Apps',
-                desc: 'Expand into logistics dispatch, kitchen display systems, membership portals, and HR timekeeping without re-platforming.',
-              },
-            ].map((cap, idx) => (
-              <div
-                key={cap.title}
-                data-reveal-item
-                className="p-6 rounded-lg bg-surface-dim border border-border flex flex-col gap-3"
-              >
-                <div
-                  className={`w-10 h-10 rounded flex items-center justify-center ${
-                    idx % 2 === 0
-                      ? 'bg-primary text-on-primary'
-                      : 'bg-secondary text-on-secondary'
-                  }`}
-                >
-                  {getCapabilityIcon(idx)}
-                </div>
-                <h3 className="font-display text-lg font-bold text-primary">{cap.title}</h3>
-                <p className="font-body text-sm text-on-surface-variant leading-relaxed">
-                  {cap.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* 4. DIGITAL TRANSFORMATION & PRACTICAL AI */}
       <section id="practical-ai" className="w-full bg-surface-dim border-b border-border py-20 lg:py-24">
@@ -754,7 +659,7 @@ export function FlagshipPlatformSections({
                   </div>
                 </div>
                 <a
-                  href={venture.id === 'bulig' ? '#bulig-flagship' : '#contact-conversion'}
+                  href="#contact-conversion"
                   className="inline-flex items-center gap-1.5 font-body text-sm font-semibold text-secondary hover:text-primary transition-colors duration-150 self-start whitespace-nowrap"
                 >
                   <span>{venture.ctaLabel}</span>

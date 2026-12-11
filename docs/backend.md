@@ -210,7 +210,6 @@ Both files are re-runnable: the migration uses `IF NOT EXISTS`, the seed uses
 
 ## Not done yet
 
-The marketing pages still import their content from `lib/zenlabs-data.ts`. The API
-serves the same rows from Postgres, so switching a section over is a component
-change, not a data change. `hub` and `site_setting` exist for the Bulig dashboard
-and global settings but are not yet seeded or exposed.
+The marketing pages read from Postgres through `lib/content-query.ts`, falling back
+to `lib/zenlabs-data.ts` when the database is unavailable. `hub` and `site_setting`
+exist for future telemetry and global settings but are not yet seeded or exposed.
