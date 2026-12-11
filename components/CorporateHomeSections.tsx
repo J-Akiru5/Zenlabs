@@ -16,7 +16,6 @@ import {
   Check,
   ClipboardCheck,
   ClipboardList,
-  Clock,
   Compass,
   DraftingCompass,
   ExternalLink,
@@ -888,9 +887,8 @@ export function CorporateHomeSections({
                 YOUR BUSINESS. MADE EASIER.
               </p>
               <p className="font-body text-base text-text-secondary max-w-prose leading-relaxed">
-                Connect with our Iloilo City venture studio team to assess your business processes,
-                explore AI and automation opportunities, or co-build a sustainable digital
-                transformation roadmap.
+                Connect with our team to assess your business processes, explore AI and automation
+                opportunities, or co-build a sustainable digital transformation roadmap.
               </p>
             </div>
 
@@ -899,10 +897,11 @@ export function CorporateHomeSections({
                 <MapPin className="w-5 h-5 text-secondary mt-0.5 shrink-0" aria-hidden="true" />
                 <div className="flex flex-col">
                   <span className="font-display text-sm font-bold text-primary">
-                    Iloilo City Studio
+                    BINHI Technology Business Incubator
                   </span>
                   <span className="font-body text-sm text-on-surface-variant">
-                    Western Visayas, Philippines
+                    West Visayas State University, Barangay Magsaysay Village, La Paz, Iloilo City,
+                    Philippines
                   </span>
                 </div>
               </div>
@@ -918,17 +917,6 @@ export function CorporateHomeSections({
                   >
                     zeno@zenlabs.me
                   </a>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-secondary mt-0.5 shrink-0" aria-hidden="true" />
-                <div className="flex flex-col">
-                  <span className="font-display text-sm font-bold text-primary">
-                    Consultation Response
-                  </span>
-                  <span className="font-body text-sm text-on-surface-variant">
-                    Within 1 business day
-                  </span>
                 </div>
               </div>
             </div>
