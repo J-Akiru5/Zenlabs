@@ -1,6 +1,6 @@
 ﻿export const STITCH_ASSETS = {
   corporateLogo:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCxUHX6Y2T6tJbdk63_0giHgDsBiPjKlXzZrqNVrkZHWofT6JAUYwquR4iQuP-WCw_RWiEN37g0AcpWt9gnA7qn2P-m3UrvkTM8SYM7pJEChSmU1eZ4WulAh1TVi6BvObBNOIlq2xw2k3OsDEb9QWTd9gt3WZKNjJkDCd6aSvap1JeuOe9Bj4LkkkkDCZUYSgH8bpJEuS8sT5nSNopbnVpdco7SLrcDLNk-C02OQateSqvDe09Vxz_AQkig',
+    '/images/logo/zenlabs-logo.png',
   platformLogo:
     'https://lh3.googleusercontent.com/aida/AEtjO1UdU36Ndgp2uKdy4KQndCX4YimxB169w_TUO9TkWyOQQMKihw8yWjdB_7F-SlPgEg_RS59aihBRbIm9RQmO3GVcGATTnizkJxV9kn6ryjnsUn3Z31fE92U1PdN5Q74ELrJhxx1f8_78XuN5Dkr7noBQMcIMi_2HmGIRQxfsGTM47OYH-qvvmvbHFhbJGhFnEZEQHGlSiVLE9zOPjus_V148QW8Y3CECeKK8lDBYFLTVnxLZqaPlVz3kJ4fFxMiphuGtYGm52YR3PQ',
   heroEcosystem:
@@ -10,9 +10,9 @@
   ventureZencare:
     'https://lh3.googleusercontent.com/aida/ALJJyrB5rDzOPN5JumAKKfE3zMFWuWwpppXLwwdea3hSVlYCSC_GeGJBRJC2wNqLceglbODsP9yqMAi1K8H4NX7AiaWuEbe-Gg4JLImHUppEWziIjRlc9SXU0wES9W67JGR_vswJQnj8NLh4mQc3CWJA2YJuTUKYK0iFh36gXjgqAY8yCuCCzQl7_8SGY0wKNXs3z47z_jdCLj5WNBw1SGekxrRwqsoHp3R-n4srMwc5EE2V5hd7f2JNOEiOi_8',
   partnerTeachaid:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBGoWL3LHQq-GFYqysQNUOlZ1FGlWPj8l7BGSTWBnSbk2qAim8M8W7az-ewSPT0p0IRrLSlLu5LcYK7RQX6iQIwOeb9YSXnTOz1rKOWaegipQJhOiLaInrwrRWCQtF5vSJdPRBH-_WTB0jupxQNwbPRaqTB3x-XdW4JaD6LEGPnJJ3asq0ekGqZlbtaDNRKSk2p63_OX67OvopZ_qF33BJ_07N8IFAKRXg1ufpSu-t-B9CWlYBj-7Ifia5H',
+    '/images/partners/teachaid.png',
   partnerFrontlearners:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDXsa6OVijWqcp152d2xbBDFlRQ0VwMoNbqlzqLK3a6P5x5qtXhDYrQFkNOH0fSpFn83VNyUR2V7K77zr9BvkF_7-pBtzFxjmRBgB8nkc3my2L6yV9jJstaHyMkRV5f6xS8cyq5Gh8K5P_U7eCg9VN8cItnDTLOfBuQrQNcf83EoyWNDVJLAzU5MAijijNx4OrMLvZl7LlcboyTLaDjzv1K2cMVOxibTaTmB7DrIMg9WSNDBXTV-1lyKwOV',
+    '/images/partners/frontlearners.png',
 };
 
 export const LOCAL_FALLBACK_ASSETS = {
