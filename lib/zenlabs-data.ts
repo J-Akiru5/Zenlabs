@@ -206,7 +206,7 @@ export const CORPORATE_VENTURES: VentureCardItem[] = [
 export const CORPORATE_INSIGHTS = [
   {
     category: 'Practical AI Adoption',
-    readTime: 'Executive Brief Â· Visayas MSMEs',
+    readTime: 'Executive Brief · Visayas MSMEs',
     title: 'Why People-Centered Change Management Outperforms Tool-First AI Rollouts',
     summary:
       'Lessons from 140+ regional digitization engagements on aligning leadership, frontline teams, and BIR-ready compliance workflows before writing code.',
@@ -215,11 +215,11 @@ export const CORPORATE_INSIGHTS = [
   },
   {
     category: 'Agri-Supply & Construction',
-    readTime: 'Venture Case Â· Western Visayas',
+    readTime: 'Venture Case · Western Visayas',
     title: 'Turning Field Telemetry & OCR Into Margin Protection for Cooperatives and Contractors',
     summary:
       'Real-world results from predictive crop intake routing and Buildwise AI delivery receipt verification in intermittent-connectivity environments.',
-    outcome: '+22% Farmer Margins Â· 12% Site Savings',
+    outcome: '+22% Farmer Margins · 12% Site Savings',
     topic: 'ai',
   },
 ];

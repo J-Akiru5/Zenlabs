@@ -279,7 +279,7 @@ export function ConsultationForm({
               variant === 'platform' ? 'flex-1 justify-center' : ''
             } inline-flex items-center gap-2 bg-primary hover:bg-primary-hover disabled:opacity-60 disabled:cursor-not-allowed text-on-primary px-6 py-3 rounded font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap`}
           >
-            <span>{submitting ? 'Sendingâ€¦' : 'Start a Conversation'}</span>
+            <span>{submitting ? 'Sending…' : 'Start a Conversation'}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
 

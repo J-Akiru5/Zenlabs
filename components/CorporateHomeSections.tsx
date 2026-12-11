@@ -561,7 +561,7 @@ export function CorporateHomeSections({
                 >
                   <div className="flex items-center justify-between w-full">
                     <span className="font-display text-lg font-bold text-secondary tabular-nums">
-                      {stage.num} â€” {stage.name}
+                      {stage.num} — {stage.name}
                     </span>
                     {getStageIcon(stage.num)}
                   </div>
@@ -648,7 +648,7 @@ export function CorporateHomeSections({
                       <ResilientImage
                         src={imageSrc}
                         fallbackSrc={venture.fallbackImage}
-                        alt={`${venture.name} â€” ${venture.description}`}
+                        alt={`${venture.name} — ${venture.description}`}
                         fill
                         fallbackIcon={venture.fallbackIcon}
                         fallbackLabel={venture.name}
@@ -839,7 +839,7 @@ export function CorporateHomeSections({
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-wrap items-center gap-2 font-body text-xs text-text-muted">
                     <span className="font-semibold text-secondary">{insight.category}</span>
-                    <span aria-hidden="true">Â·</span>
+                    <span aria-hidden="true">·</span>
                     <span>{insight.readTime}</span>
                   </div>
                   <h3 className="font-display text-xl font-bold text-primary leading-snug">

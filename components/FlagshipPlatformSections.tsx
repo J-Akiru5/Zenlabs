@@ -214,7 +214,7 @@ export function FlagshipPlatformSections({
                 data-hero-item
                 className="font-body text-xs sm:text-sm font-semibold text-secondary"
               >
-                Iloilo-based Â· Philippine-built Â· Built for real-world business
+                Iloilo-based · Philippine-built · Built for real-world business
               </span>
 
               <h1
@@ -727,7 +727,7 @@ export function FlagshipPlatformSections({
             {[
               {
                 title: 'Business-First',
-                desc: 'Technology starts with unit economics, real workflow friction, and actual peopleâ€”not speculative hype. We build tools that pay for themselves.',
+                desc: 'Technology starts with unit economics, real workflow friction, and actual people—not speculative hype. We build tools that pay for themselves.',
                 icon: Briefcase,
               },
               {
@@ -977,7 +977,7 @@ export function FlagshipPlatformSections({
               <div className="p-4 rounded bg-surface-dim border border-border flex flex-wrap items-center justify-between gap-3 text-sm">
                 <span className="flex items-center gap-2 text-primary font-medium">
                   <ShieldCheck className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
-                  <span>CPD Accredited Track Â· Cohort 04</span>
+                  <span>CPD Accredited Track · Cohort 04</span>
                 </span>
                 <button
                   type="button"
@@ -1080,7 +1080,7 @@ export function FlagshipPlatformSections({
               >
                 <div className="flex items-center gap-3">
                   <MapPin className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                  <span>Iloilo City Headquarters Â· Western Visayas, Philippines</span>
+                  <span>Iloilo City Headquarters · Western Visayas, Philippines</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
@@ -1090,7 +1090,7 @@ export function FlagshipPlatformSections({
                 </div>
                 <div className="flex items-center gap-3">
                   <Clock className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                  <span>Dedicated Enterprise Advisory Team Â· 1-Business-Day Response</span>
+                  <span>Dedicated Enterprise Advisory Team · 1-Business-Day Response</span>
                 </div>
               </div>
             </div>
