@@ -1078,9 +1078,15 @@ export function FlagshipPlatformSections({
                 data-reveal-item
                 className="pt-3 flex flex-col gap-3 text-sm text-sky-light"
               >
-                <div className="flex items-center gap-3">
-                  <MapPin className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                  <span>Iloilo City Headquarters · Western Visayas, Philippines</span>
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="flex flex-col">
+                    <strong className="text-on-primary">BINHI Technology Business Incubator</strong>
+                    <span>
+                      West Visayas State University, Barangay Magsaysay Village, La Paz, Iloilo City,
+                      Philippines
+                    </span>
+                  </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
