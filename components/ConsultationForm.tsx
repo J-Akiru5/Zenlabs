@@ -235,7 +235,7 @@ export function ConsultationForm({
               <option value="automation">Digital Transformation &amp; Automation</option>
               <option value="ai">Artificial Intelligence &amp; Data Intelligence</option>
               <option value="change">Change Management &amp; Training</option>
-              <option value="ventures">Venture Partnership (Zenterra / Buildwise AI / ZenCare)</option>
+              <option value="ventures">Venture Partnership (Buildwise AI / ZenCare)</option>
               <option value="edtech">EdTech Partnership (FrontLearners / TEACHAID)</option>
             </select>
           </div>

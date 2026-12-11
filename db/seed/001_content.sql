@@ -12,12 +12,6 @@ VALUES
     '₱120M+ Processed', 'View Product Deep Dive', NULL, NULL, 'ecosystem', 10
   ),
   (
-    'zenterra', 'ZENTERRA', 'venture', 'Agri-Tech & Food Resilience', 'Incubation',
-    'AI-powered community agriculture, intelligent growing systems, and food resilience.',
-    'AI-powered agricultural market intelligence, predictive crop scheduling, and decentralized logistics matching farmgate producers with institutional buyers.',
-    '+22% Farmer Margins', 'Partner with Zenterra', NULL, '/images/venture_zenterra.jpg', 'zenterra', 20
-  ),
-  (
     'buildwise', 'BUILDWISE AI', 'venture', 'Construction Intelligence', 'Beta',
     'Technology-enabled construction management.',
     'Intelligent project costing, Bill of Quantities (BOQ) parsing, contractor resource tracking, and real-time site expenditure telemetry for general contractors.',

@@ -1,12 +1,10 @@
-export const STITCH_ASSETS = {
+﻿export const STITCH_ASSETS = {
   corporateLogo:
     'https://lh3.googleusercontent.com/aida/ALJJyrCxUHX6Y2T6tJbdk63_0giHgDsBiPjKlXzZrqNVrkZHWofT6JAUYwquR4iQuP-WCw_RWiEN37g0AcpWt9gnA7qn2P-m3UrvkTM8SYM7pJEChSmU1eZ4WulAh1TVi6BvObBNOIlq2xw2k3OsDEb9QWTd9gt3WZKNjJkDCd6aSvap1JeuOe9Bj4LkkkkDCZUYSgH8bpJEuS8sT5nSNopbnVpdco7SLrcDLNk-C02OQateSqvDe09Vxz_AQkig',
   platformLogo:
     'https://lh3.googleusercontent.com/aida/AEtjO1UdU36Ndgp2uKdy4KQndCX4YimxB169w_TUO9TkWyOQQMKihw8yWjdB_7F-SlPgEg_RS59aihBRbIm9RQmO3GVcGATTnizkJxV9kn6ryjnsUn3Z31fE92U1PdN5Q74ELrJhxx1f8_78XuN5Dkr7noBQMcIMi_2HmGIRQxfsGTM47OYH-qvvmvbHFhbJGhFnEZEQHGlSiVLE9zOPjus_V148QW8Y3CECeKK8lDBYFLTVnxLZqaPlVz3kJ4fFxMiphuGtYGm52YR3PQ',
   heroEcosystem:
     'https://lh3.googleusercontent.com/aida/ALJJyrC2E3n_sz9Z5pPM5Ro59qezDt5XZPKFfJKiEenQBp_DjHVGJ0UwBR0fD72Bg1a6yBZJQcwo2VcV0ctJ50VzmdjfzKzSc1GlOY5KVwZNUSK90ZI0WZo8jt8a8kX9AgG1uV0HaPrG2bgIr7FG5VDlUXlrBXkbYANf0HT70DNS8s0-s_zCRjutkv9zXXO72E-CaPJRFrOT2In5OqNMnaNp5Xhfk7DFHyJuf_B5QvrBsEsd7g0Vj67OQZ9L_g',
-  ventureZenterra:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDSzPaXJk45wTq2DCS_2_JcKcEFMgzPYo6l_sUkA_Fp15TRaDgAbSiKD47-E6qTlh5ApSP3rJ6nfKno6HdW21pzjdLYiedSJHhIId6FW-CT-7eNAEoc4zwvQ5szAM95cCZ5VL3Tz6qbZYl1QRbnxRbsdSKtm1skMD33FaWaxyor8qQyEdghziXfzbZ9IqfFo584LueAA1-meYL6tYZxJytseuD4zFLAkVN4dgsSgNPiYkW7Xszd5JRfGTtT',
   ventureBuildwise:
     'https://lh3.googleusercontent.com/aida/ALJJyrCo2kgJg9V75Ikj3G1R8efnsDZWevbEimbYWqMgdrWC0Zx3fH8oz64jqCG-bhPffw0J_6Rj1iVirkcAIbAWS8f1A6n_uo_1rVAqLhR3ylOeKmx3AYbr86hZdJF26oHbhZqImJ4_xzroKKDNaG7n8zTREuPkfab2KjbhgIiHNk15Loykl2XOkxdAtxekB91rBitMppWBF7vqph8eMZAfyiHixqQpIX38E0aTxXSGXAvvJdf9Jz4V-vy7PRJ-3w',
   ventureZencare:
@@ -19,7 +17,6 @@ export const STITCH_ASSETS = {
 
 export const LOCAL_FALLBACK_ASSETS = {
   heroEcosystem: '/images/hero_ecosystem.jpg',
-  ventureZenterra: '/images/venture_zenterra.jpg',
   ventureBuildwise: '/images/venture_buildwise.jpg',
   ventureZencare: '/images/venture_zencare.jpg',
 };
@@ -172,25 +169,10 @@ export interface VentureCardItem {
   ctaLabel: string;
   image?: string;
   fallbackImage?: string;
-  fallbackIcon: 'zenterra' | 'buildwise' | 'zencare' | 'ecosystem';
+  fallbackIcon: 'buildwise' | 'zencare' | 'ecosystem';
 }
 
 export const CORPORATE_VENTURES: VentureCardItem[] = [
-  {
-    id: 'zenterra',
-    category: 'Agri-Tech & Food Resilience',
-    name: 'ZENTERRA',
-    stage: 'Incubation',
-    description:
-      'AI-powered community agriculture, intelligent growing systems, and food resilience.',
-    detailedDescription:
-      'AI-powered agricultural market intelligence, predictive crop scheduling, and decentralized logistics matching farmgate producers with institutional buyers.',
-    metric: '+22% Farmer Margins',
-    ctaLabel: 'Partner with Zenterra',
-    image: STITCH_ASSETS.ventureZenterra,
-    fallbackImage: LOCAL_FALLBACK_ASSETS.ventureZenterra,
-    fallbackIcon: 'zenterra',
-  },
   {
     id: 'buildwise',
     category: 'Construction Intelligence',
@@ -224,7 +206,7 @@ export const CORPORATE_VENTURES: VentureCardItem[] = [
 export const CORPORATE_INSIGHTS = [
   {
     category: 'Retail & Multi-Branch Operations',
-    readTime: 'Field Note · Iloilo & Roxas',
+    readTime: 'Field Note Â· Iloilo & Roxas',
     title: 'Cutting Weekly Inventory Reconciliation Time by 85% Across 8 Panay Branches',
     summary:
       'How transitioning from fragmented spreadsheets to edge-synced ERP ledgers with Bulig.ai eliminated 18 hours of weekly managerial reconciliation overhead.',
@@ -233,7 +215,7 @@ export const CORPORATE_INSIGHTS = [
   },
   {
     category: 'Practical AI Adoption',
-    readTime: 'Executive Brief · Visayas MSMEs',
+    readTime: 'Executive Brief Â· Visayas MSMEs',
     title: 'Why People-Centered Change Management Outperforms Tool-First AI Rollouts',
     summary:
       'Lessons from 140+ regional digitization engagements on aligning leadership, frontline teams, and BIR-ready compliance workflows before writing code.',
@@ -242,11 +224,11 @@ export const CORPORATE_INSIGHTS = [
   },
   {
     category: 'Agri-Supply & Construction',
-    readTime: 'Venture Case · Western Visayas',
+    readTime: 'Venture Case Â· Western Visayas',
     title: 'Turning Field Telemetry & OCR Into Margin Protection for Cooperatives and Contractors',
     summary:
       'Real-world results from Zenterra crop intake routing and Buildwise AI delivery receipt verification in intermittent-connectivity environments.',
-    outcome: '+22% Farmer Margins · 12% Site Savings',
+    outcome: '+22% Farmer Margins Â· 12% Site Savings',
     topic: 'ai',
   },
 ];
@@ -261,7 +243,7 @@ export const PLATFORM_VENTURES: VentureCardItem[] = [
       'Unified cloud ERP, inventory velocity engine, and contextual AI copilot tailored for Philippine MSMEs, multi-branch retailers, and distribution firms.',
     detailedDescription:
       'Unified cloud ERP, inventory velocity engine, and contextual AI copilot tailored for Philippine MSMEs, multi-branch retailers, and distribution firms.',
-    metric: '₱120M+ Processed',
+    metric: 'â‚±120M+ Processed',
     ctaLabel: 'View Product Deep Dive',
     fallbackIcon: 'ecosystem',
   },
@@ -310,8 +292,8 @@ export const BULIG_HUB_DATA: Record<HubTelemetry['id'], HubTelemetry> = {
     id: 'iloilo',
     name: 'Iloilo Central Hub',
     regionLabel: 'Western Visayas Flagship',
-    syncStatus: 'Bacolod Depot: Online · Metro Manila Hub: Synced',
-    revenueMtd: '₱1,842,500',
+    syncStatus: 'Bacolod Depot: Online Â· Metro Manila Hub: Synced',
+    revenueMtd: 'â‚±1,842,500',
     revenueDelta: '+14.2%',
     revenueSub: 'Across 3 regional branches',
     inventoryIndex: '98.4%',
@@ -323,36 +305,36 @@ export const BULIG_HUB_DATA: Record<HubTelemetry['id'], HubTelemetry> = {
     recommendation:
       'Reorder Visayas SKU-402 in 4 days. Predicted demand spike of +38% based on historical seasonal procurement.',
     weeklyBars: [
-      { label: 'Mon', pct: 45, amount: '₱210k' },
-      { label: 'Tue', pct: 60, amount: '₱265k' },
-      { label: 'Wed', pct: 52, amount: '₱238k' },
-      { label: 'Thu', pct: 78, amount: '₱342k' },
-      { label: 'Fri', pct: 92, amount: '₱418k', highlight: true },
-      { label: 'Sat', pct: 84, amount: '₱380k', highlight: true },
-      { label: 'Sun', pct: 68, amount: '₱295k' },
+      { label: 'Mon', pct: 45, amount: 'â‚±210k' },
+      { label: 'Tue', pct: 60, amount: 'â‚±265k' },
+      { label: 'Wed', pct: 52, amount: 'â‚±238k' },
+      { label: 'Thu', pct: 78, amount: 'â‚±342k' },
+      { label: 'Fri', pct: 92, amount: 'â‚±418k', highlight: true },
+      { label: 'Sat', pct: 84, amount: 'â‚±380k', highlight: true },
+      { label: 'Sun', pct: 68, amount: 'â‚±295k' },
     ],
     monthlyBars: [
-      { label: 'Jun', pct: 58, amount: '₱1.32M' },
-      { label: 'Jul', pct: 64, amount: '₱1.41M' },
-      { label: 'Aug', pct: 71, amount: '₱1.55M' },
-      { label: 'Sep', pct: 69, amount: '₱1.51M' },
-      { label: 'Oct', pct: 83, amount: '₱1.72M', highlight: true },
-      { label: 'Nov', pct: 91, amount: '₱1.84M', highlight: true },
-      { label: 'Dec', pct: 96, amount: '₱1.98M' },
+      { label: 'Jun', pct: 58, amount: 'â‚±1.32M' },
+      { label: 'Jul', pct: 64, amount: 'â‚±1.41M' },
+      { label: 'Aug', pct: 71, amount: 'â‚±1.55M' },
+      { label: 'Sep', pct: 69, amount: 'â‚±1.51M' },
+      { label: 'Oct', pct: 83, amount: 'â‚±1.72M', highlight: true },
+      { label: 'Nov', pct: 91, amount: 'â‚±1.84M', highlight: true },
+      { label: 'Dec', pct: 96, amount: 'â‚±1.98M' },
     ],
     weeklyOrders: '3,412 orders',
     accuracyIndex: '99.98% Accuracy Index',
     copilotPrompt: 'Summarize gross margins across Iloilo and Bacolod for Q3.',
     copilotAnswer:
-      'Gross margin consolidated at 34.8%. Iloilo Central yielded 38.2% (+3.1% YoY) while Bacolod was impacted by ₱42,000 in bulk logistics freight. Re-route suggestion prepared.',
+      'Gross margin consolidated at 34.8%. Iloilo Central yielded 38.2% (+3.1% YoY) while Bacolod was impacted by â‚±42,000 in bulk logistics freight. Re-route suggestion prepared.',
     automatedAction: 'Automated PO Generated',
   },
   bacolod: {
     id: 'bacolod',
     name: 'Bacolod Depot',
     regionLabel: 'Negros Occidental Distribution',
-    syncStatus: 'Iloilo Hub: Online · Metro Manila Hub: Synced',
-    revenueMtd: '₱1,294,800',
+    syncStatus: 'Iloilo Hub: Online Â· Metro Manila Hub: Synced',
+    revenueMtd: 'â‚±1,294,800',
     revenueDelta: '+11.6%',
     revenueSub: 'Across 2 Negros cold-chain hubs',
     inventoryIndex: '96.9%',
@@ -362,24 +344,24 @@ export const BULIG_HUB_DATA: Record<HubTelemetry['id'], HubTelemetry> = {
     workflowsCount: '29 Live',
     hoursSaved: '215 hrs saved this month',
     recommendation:
-      'Consolidate RORO freight shipments on Tuesday and Friday mornings to cut inter-island transfer cost by ₱18,400/mo.',
+      'Consolidate RORO freight shipments on Tuesday and Friday mornings to cut inter-island transfer cost by â‚±18,400/mo.',
     weeklyBars: [
-      { label: 'Mon', pct: 50, amount: '₱164k' },
-      { label: 'Tue', pct: 74, amount: '₱228k', highlight: true },
-      { label: 'Wed', pct: 58, amount: '₱185k' },
-      { label: 'Thu', pct: 66, amount: '₱204k' },
-      { label: 'Fri', pct: 88, amount: '₱276k', highlight: true },
-      { label: 'Sat', pct: 79, amount: '₱244k' },
-      { label: 'Sun', pct: 46, amount: '₱148k' },
+      { label: 'Mon', pct: 50, amount: 'â‚±164k' },
+      { label: 'Tue', pct: 74, amount: 'â‚±228k', highlight: true },
+      { label: 'Wed', pct: 58, amount: 'â‚±185k' },
+      { label: 'Thu', pct: 66, amount: 'â‚±204k' },
+      { label: 'Fri', pct: 88, amount: 'â‚±276k', highlight: true },
+      { label: 'Sat', pct: 79, amount: 'â‚±244k' },
+      { label: 'Sun', pct: 46, amount: 'â‚±148k' },
     ],
     monthlyBars: [
-      { label: 'Jun', pct: 48, amount: '₱0.94M' },
-      { label: 'Jul', pct: 55, amount: '₱1.02M' },
-      { label: 'Aug', pct: 63, amount: '₱1.11M' },
-      { label: 'Sep', pct: 72, amount: '₱1.18M' },
-      { label: 'Oct', pct: 80, amount: '₱1.24M', highlight: true },
-      { label: 'Nov', pct: 86, amount: '₱1.29M', highlight: true },
-      { label: 'Dec', pct: 90, amount: '₱1.38M' },
+      { label: 'Jun', pct: 48, amount: 'â‚±0.94M' },
+      { label: 'Jul', pct: 55, amount: 'â‚±1.02M' },
+      { label: 'Aug', pct: 63, amount: 'â‚±1.11M' },
+      { label: 'Sep', pct: 72, amount: 'â‚±1.18M' },
+      { label: 'Oct', pct: 80, amount: 'â‚±1.24M', highlight: true },
+      { label: 'Nov', pct: 86, amount: 'â‚±1.29M', highlight: true },
+      { label: 'Dec', pct: 90, amount: 'â‚±1.38M' },
     ],
     weeklyOrders: '2,186 orders',
     accuracyIndex: '99.94% Accuracy Index',
@@ -392,8 +374,8 @@ export const BULIG_HUB_DATA: Record<HubTelemetry['id'], HubTelemetry> = {
     id: 'manila',
     name: 'Metro Manila Hub',
     regionLabel: 'Luzon Fulfillment Center',
-    syncStatus: 'Iloilo Hub: Online · Bacolod Depot: Synced',
-    revenueMtd: '₱2,615,400',
+    syncStatus: 'Iloilo Hub: Online Â· Bacolod Depot: Synced',
+    revenueMtd: 'â‚±2,615,400',
     revenueDelta: '+18.9%',
     revenueSub: 'Across 4 NCR fulfillment desks',
     inventoryIndex: '99.1%',
@@ -405,22 +387,22 @@ export const BULIG_HUB_DATA: Record<HubTelemetry['id'], HubTelemetry> = {
     recommendation:
       'Shift 15% of safety stock for NCR SKU-118 from Pasig depot to Quezon City counter ahead of weekend promo volume.',
     weeklyBars: [
-      { label: 'Mon', pct: 62, amount: '₱345k' },
-      { label: 'Tue', pct: 68, amount: '₱372k' },
-      { label: 'Wed', pct: 75, amount: '₱408k' },
-      { label: 'Thu', pct: 82, amount: '₱448k' },
-      { label: 'Fri', pct: 95, amount: '₱512k', highlight: true },
-      { label: 'Sat', pct: 91, amount: '₱490k', highlight: true },
-      { label: 'Sun', pct: 72, amount: '₱392k' },
+      { label: 'Mon', pct: 62, amount: 'â‚±345k' },
+      { label: 'Tue', pct: 68, amount: 'â‚±372k' },
+      { label: 'Wed', pct: 75, amount: 'â‚±408k' },
+      { label: 'Thu', pct: 82, amount: 'â‚±448k' },
+      { label: 'Fri', pct: 95, amount: 'â‚±512k', highlight: true },
+      { label: 'Sat', pct: 91, amount: 'â‚±490k', highlight: true },
+      { label: 'Sun', pct: 72, amount: 'â‚±392k' },
     ],
     monthlyBars: [
-      { label: 'Jun', pct: 62, amount: '₱1.88M' },
-      { label: 'Jul', pct: 68, amount: '₱2.01M' },
-      { label: 'Aug', pct: 74, amount: '₱2.14M' },
-      { label: 'Sep', pct: 79, amount: '₱2.26M' },
-      { label: 'Oct', pct: 88, amount: '₱2.44M', highlight: true },
-      { label: 'Nov', pct: 94, amount: '₱2.61M', highlight: true },
-      { label: 'Dec', pct: 98, amount: '₱2.82M' },
+      { label: 'Jun', pct: 62, amount: 'â‚±1.88M' },
+      { label: 'Jul', pct: 68, amount: 'â‚±2.01M' },
+      { label: 'Aug', pct: 74, amount: 'â‚±2.14M' },
+      { label: 'Sep', pct: 79, amount: 'â‚±2.26M' },
+      { label: 'Oct', pct: 88, amount: 'â‚±2.44M', highlight: true },
+      { label: 'Nov', pct: 94, amount: 'â‚±2.61M', highlight: true },
+      { label: 'Dec', pct: 98, amount: 'â‚±2.82M' },
     ],
     weeklyOrders: '4,890 orders',
     accuracyIndex: '99.99% Accuracy Index',
@@ -512,7 +494,7 @@ export const ENTERPRISE_AI_APPLICATIONS = [
 
 export const IMPACT_METRICS = [
   { value: '140+', label: 'MSMEs Digitized' },
-  { value: '₱120M+', label: 'Volume Processed' },
+  { value: 'â‚±120M+', label: 'Volume Processed' },
   { value: '5', label: 'Studio Ventures' },
   { value: '18+', label: 'LGUs & Co-ops' },
   { value: '99.9%', label: 'System Uptime' },

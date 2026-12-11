@@ -39,7 +39,6 @@ const STAGES: readonly VentureCardItem['stage'][] = [
 ];
 
 const FALLBACK_ICONS: readonly VentureCardItem['fallbackIcon'][] = [
-  'zenterra',
   'buildwise',
   'zencare',
   'ecosystem',

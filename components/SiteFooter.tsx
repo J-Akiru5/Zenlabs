@@ -54,11 +54,6 @@ export function SiteFooter() {
             <ul className="flex flex-col gap-2 text-sm text-on-surface-variant">
               <li>
                 <Link href="/#ventures" className="hover:text-secondary transition-colors">
-                  Zenterra
-                </Link>
-              </li>
-              <li>
-                <Link href="/#ventures" className="hover:text-secondary transition-colors">
                   Buildwise AI
                 </Link>
               </li>
