@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { League_Spartan, Open_Sans, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { MotionProvider } from '@/components/MotionProvider';
 import {
@@ -12,23 +12,23 @@ import {
   websiteJsonLd,
 } from '@/lib/seo';
 
-const leagueSpartan = League_Spartan({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
+const leagueSpartan = localFont({
+  src: './fonts/league-spartan.woff2',
+  weight: '100 900',
   variable: '--font-league-spartan',
   display: 'swap',
 });
 
-const openSans = Open_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const openSans = localFont({
+  src: './fonts/open-sans.woff2',
+  weight: '300 800',
   variable: '--font-open-sans',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const jetbrainsMono = localFont({
+  src: './fonts/jetbrains-mono.woff2',
+  weight: '100 800',
   variable: '--font-jetbrains-mono',
   display: 'swap',
 });
