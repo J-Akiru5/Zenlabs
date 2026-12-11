@@ -10,16 +10,33 @@ import {
   getVentures,
 } from '@/lib/content-query';
 import { getContactSettings } from '@/lib/settings-store';
+import { DEFAULT_OG_IMAGE, breadcrumbJsonLd } from '@/lib/seo';
+
+const PLATFORM_TITLE = 'Bulig.ai ERP, AI Copilot & Digital Platform';
+const PLATFORM_DESCRIPTION =
+  'Explore Bulig.ai cloud ERP and AI copilot, the ZenLabs venture portfolio, enterprise AI capabilities, and ZenLabs Academy training programmes.';
+
+export const metadata: Metadata = {
+  title: PLATFORM_TITLE,
+  description: PLATFORM_DESCRIPTION,
+  alternates: { canonical: '/platform' },
+  openGraph: {
+    url: '/platform',
+    title: `${PLATFORM_TITLE} | ZenLabs`,
+    description: PLATFORM_DESCRIPTION,
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'Bulig.ai and the ZenLabs platform' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${PLATFORM_TITLE} | ZenLabs`,
+    description: PLATFORM_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
+};
 
 // Marketing content is edited in Postgres; refresh the rendered page every five
 // minutes and on demand through the content API's revalidation calls.
 export const revalidate = 300;
-
-export const metadata: Metadata = {
-  title: 'Bulig.ai & Flagship Digital Platform | ZenLabs Venture Management, Inc.',
-  description:
-    'Explore Bulig.ai ERP & AI Copilot, ZenLabs Venture Studio portfolio, enterprise AI capabilities, and ZenLabs Academy.',
-};
 
 export default async function PlatformPage() {
   const [ventures, caseStudies, academyTracks, partners, impactMetrics, contact] =
@@ -34,6 +51,17 @@ export default async function PlatformPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Platform', path: '/platform' },
+            ])
+          ),
+        }}
+      />
       <SiteHeader />
       <main className="flex-1">
         <FlagshipPlatformSections
